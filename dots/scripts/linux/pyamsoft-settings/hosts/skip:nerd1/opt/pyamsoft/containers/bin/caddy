@@ -53,6 +53,11 @@ _prep_network() {
   # We need to preserve source IP address so that Crowdsec can operate on bad actors
   #
   # However as a trade off, since this runs on the default bridge this decreases network isolation.
+  if _is_docker; then
+    _add_network --network=docker
+  elif _is_podman; then
+    _add_network --network=podman
+  fi
 
   # Force the DNS resolvers in the container so that we can avoid DNS caching issues
   # when attempting DNS-01 challenges
