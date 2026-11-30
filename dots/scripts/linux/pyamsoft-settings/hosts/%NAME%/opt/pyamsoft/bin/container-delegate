@@ -32,6 +32,7 @@ _usage() {
 
 [container]:   Execute ${CONTAINER_CMD} operations on containers
 
+  images       Runs '${CONTAINER_CMD} images', passing all arguments
   inspect      Runs '${CONTAINER_CMD} inspect', passing all arguments
   logs         Runs '${CONTAINER_CMD} logs', passing all arguments
   pid          Returns the PID of the containerized process on the host system
@@ -148,7 +149,7 @@ main() {
       exec "${CONTAINER_CMD}" "${_action}" "$@"
     fi
     ;;
-  logs | inspect | stats)
+  logs | images | inspect | stats)
     exec "${CONTAINER_CMD}" "${_action}" "$@"
     ;;
   pid)
