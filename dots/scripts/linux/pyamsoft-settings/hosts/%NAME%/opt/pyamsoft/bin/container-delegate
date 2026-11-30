@@ -30,13 +30,10 @@ _usage() {
 
 <actions>
 
-[container]:   Exectue ${CONTAINER_CMD} operations on containers
+[container]:   Execute ${CONTAINER_CMD} operations on containers
 
-  exec         Runs '${CONTAINER_CMD} exec -it <name>'
-  images       Runs '${CONTAINER_CMD} images', passing all arguments
   inspect      Runs '${CONTAINER_CMD} inspect', passing all arguments
   logs         Runs '${CONTAINER_CMD} logs', passing all arguments
-  networks     Runs '${CONTAINER_CMD} network ls', passing all arguments
   pid          Returns the PID of the containerized process on the host system
   ps           Runs '${_ps}', passing all arguments
   stats        Runs '${CONTAINER_CMD} stats', passing all arguments
@@ -44,14 +41,12 @@ _usage() {
 [service]:     Service management related operations
 
   reload       Runs 'systemctl --user daemon-reload'
-  disable      Runs 'systemctl --user disable --now container@<name>'
   restart      Runs 'systemctl --user restart container@<name>'
   status       Runs 'systemctl --user status container@<name>'
   stop         Runs 'systemctl --user stop container@<name>'
 
 [system]:      System management related operations
 
-  checkup      Runs 'podman auto-update --dry-run' ("podman" ONLY)
   prune        Runs '${_prune}'
   pull         Runs 'dotfiles pull'
   teardown     Runs 'container-teardown <name>'
@@ -153,27 +148,8 @@ main() {
       exec "${CONTAINER_CMD}" "${_action}" "$@"
     fi
     ;;
-  logs | images | inspect | stats)
+  logs | inspect | stats)
     exec "${CONTAINER_CMD}" "${_action}" "$@"
-    ;;
-  checkup)
-    if ! _is_podman; then
-      _elog 'The "checkup" option is only supported with podman'
-      return 1
-    fi
-
-    exec "${CONTAINER_CMD}" auto-update --dry-run "$@"
-    ;;
-  exec)
-    if [ -z "$1" ]; then
-      _usage || return 1
-      return 1
-    fi
-
-    _container="$1"
-    shift
-
-    exec "${CONTAINER_CMD}" exec -i -t "${_container}" "$@"
     ;;
   pid)
     if [ -z "$1" ]; then
@@ -186,9 +162,6 @@ main() {
 
     exec "${CONTAINER_CMD}" inspect "${_container}" -f '{{ .State.Pid }}' "$@"
     ;;
-  networks)
-    exec "${CONTAINER_CMD}" network ls "$@"
-    ;;
   prune)
     if _is_macos_container; then
       # MacOS container tool uses "prune" directly
@@ -199,19 +172,6 @@ main() {
     ;;
   pull)
     _dotfiles pull "$@"
-    ;;
-  disable)
-    _prep_container || return 1
-    _collect_containers "$@" || return 1
-
-    if [ -z "${__containers}" ]; then
-      _elog 'Must call %s with at least one container name' "${_action}"
-      return 1
-    fi
-
-    # Run as the user
-    # shellcheck disable=SC2086
-    exec systemctl --user "${_action}" --now ${__args} ${__containers}
     ;;
   restart | status | stop)
     _prep_container || return 1
