@@ -110,12 +110,16 @@ https://github.com/nightcomdev/opnsense/tree/main/i226-firmware-upgrade
 
 The current device used requires the 2MB version
 
-### Docker
+### Containers
 
 For video acceleration in docker, make sure you
 [setup hardware accel in the container](https://jellyfin.org/docs/general/administration/hardware-acceleration#hardware-acceleration-on-docker-linux)
 
 Use `podman` instead of `docker` to avoid the root daemon
+
+To inspect a container more deeply, use `CONTAINER_DEBUG=1` to mount a `busybox` or `toolbox` binary
+from the host into the container at `/run/busybox`. You can install all binary links via `/run/busybox --install -s /run/bin`.
+`/run/bin` is a tmpfs mounted while the DEBUG container is running.
 
 ### Flatpak
 
