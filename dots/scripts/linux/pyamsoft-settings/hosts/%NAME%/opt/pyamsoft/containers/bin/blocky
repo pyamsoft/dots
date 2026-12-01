@@ -69,6 +69,10 @@ _prep_ports() {
     _add_ports -p "127.0.0.1:5335:53/tcp"
     _add_ports -p "127.0.0.1:5335:53/udp"
 
+    # svc0 binding for other containers internally to use
+    _add_ports -p "169.254.13.37:5335:53/tcp"
+    _add_ports -p "169.254.13.37:5335:53/udp"
+
     # Add internal support for IPv6
     if [ "${CONTAINER_NETWORK_IP6}" -ne 0 ]; then
       _add_ports -p "[::1]:5335:53/tcp"
