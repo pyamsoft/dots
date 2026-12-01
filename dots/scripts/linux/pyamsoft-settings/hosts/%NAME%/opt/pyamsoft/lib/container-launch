@@ -491,11 +491,8 @@ _create_bridge_network() {
       fi
     fi
   else
-    # We always want to disable ECC
-    if [ "$#" -eq 0 ]; then
-      set -- "$@" --opt com.docker.network.bridge.enable_icc=false --ipv6
-    else
-      set -- "$@" --opt com.docker.network.bridge.enable_icc=false
+    if [ "${CONTAINER_NETWORK_IP6}" -ne 0 ]; then
+      set -- "$@" --ipv6
     fi
 
     # Docker must make sure the network doesn't already exist
