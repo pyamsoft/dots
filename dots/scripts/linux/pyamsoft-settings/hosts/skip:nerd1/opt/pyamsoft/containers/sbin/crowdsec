@@ -65,8 +65,10 @@ _prep_caps() {
 }
 
 _prep_ports() {
-  _add_ports -p "169.254.70.80:6060:6060/tcp"
-  _add_ports -p "169.254.70.80:7080:7080/tcp"
+  if [ "${CROWDSEC_MODE}" = "lapi" ]; then
+    _add_ports -p "169.254.70.80:6060:6060/tcp"
+    _add_ports -p "169.254.70.80:7080:7080/tcp"
+  fi
   return 0
 }
 
