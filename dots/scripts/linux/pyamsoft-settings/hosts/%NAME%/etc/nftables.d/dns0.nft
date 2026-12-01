@@ -9,7 +9,7 @@ comment "dns0 interface: local machine only + DNS redirect"
   chain input {
     type filter hook input priority filter - 10; policy accept;
 
-    ip daddr 169.254.53.35 iifname "lo" meta l4proto { tcp, udp } th dport 53 accept comment "localhost dns0 DNS"
+    ip daddr 169.254.53.35 iifname "lo" accept comment "localhost dns0 DNS"
     ip daddr 169.254.53.35 counter reject
   }
 
