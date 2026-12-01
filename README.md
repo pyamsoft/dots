@@ -121,6 +121,15 @@ To inspect a container more deeply, use `CONTAINER_DEBUG=1` to mount a `busybox`
 from the host into the container at `/run/busybox`. You can install all binary links via `/run/busybox --install -s /run/bin`.
 `/run/bin` is a tmpfs mounted while the DEBUG container is running.
 
+#### Networking
+
+A dummy interface called `svc0` is setup via either NetworkManager system-connection or ifupdown
+The dummy interface lives on `169.254.13.37`
+and can be used as the "inter container interface" mainly for things like using the host DNS caching
+
+nftable rules live in `/etc/nftables.d/` that can be enabled with the `/etc/systemd/system/nft-table@.service`
+to manage various "drop-in" tables
+
 ### Flatpak
 
 For OBS capture, install `OBSVkCapture` from freedesktop.Platform and ObsStudio
