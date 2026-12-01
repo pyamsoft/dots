@@ -7,7 +7,7 @@ interface-name=caddy0
 [dummy]
 
 [ipv4]
-address1=10.100.0.1/24
+address1=169.254.100.1/24
 method=manual
 never-default=true
 
