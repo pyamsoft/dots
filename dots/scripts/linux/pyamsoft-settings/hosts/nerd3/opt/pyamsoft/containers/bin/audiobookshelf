@@ -34,6 +34,7 @@ _prep_caps() {
 
 _prep_ports() {
   _add_ports -p "127.0.0.1:13378:13378/tcp"
+  _add_ports -p "169.254.100.1:13378:13378/tcp"
   return 0
 }
 

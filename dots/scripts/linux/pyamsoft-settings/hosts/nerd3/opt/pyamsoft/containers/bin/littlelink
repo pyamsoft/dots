@@ -43,6 +43,7 @@ _prep_caps() {
 
 _prep_ports() {
   _add_ports -p "127.0.0.1:8420:3000/tcp"
+  _add_ports -p "169.254.100.1:8420:3000/tcp"
   return 0
 }
 

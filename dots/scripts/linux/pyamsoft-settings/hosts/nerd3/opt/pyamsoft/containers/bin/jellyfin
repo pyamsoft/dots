@@ -35,6 +35,7 @@ _prep_caps() {
 
 _prep_ports() {
   _add_ports -p "127.0.0.1:8096:8096/tcp"
+  _add_ports -p "169.254.100.1:8096:8096/tcp"
   return 0
 }
 
