@@ -13,6 +13,23 @@ For other files that are copied into place, see `dots/`
 
 ## Notes
 
+### Networking
+
+A dummy interface called `dns0` is setup via either NetworkManager system-connection or ifupdown
+The dummy interface lives on `169.254.53.35`
+and can be used as the "inter container interface" mainly for things like using the host DNS caching
+
+nftable rules live in `/etc/nftables.d/` that can be enabled with the `/etc/systemd/system/nft-table@.service`
+to manage various "drop-in" tables
+
+To make your own dummy interface:
+```bash
+$ nmcli connection add type dummy ifname <iface-name> con-name <connection-name> \
+    ipv4.method manual ipv4.addresses 169.254.X.Y/24 \
+    ipv6.method disabled
+```
+
+
 ### Static IPv6
 
 Add a Virtual IP to the router with an easy to remember IPv6 like
@@ -121,27 +138,9 @@ To inspect a container more deeply, use `CONTAINER_DEBUG=1` to mount a `busybox`
 from the host into the container at `/run/busybox`. You can install all binary links via `/run/busybox --install -s /run/bin`.
 `/run/bin` is a tmpfs mounted while the DEBUG container is running.
 
-#### Networking
-
-A dummy interface called `dns0` is setup via either NetworkManager system-connection or ifupdown
-The dummy interface lives on `169.254.53.35`
-and can be used as the "inter container interface" mainly for things like using the host DNS caching
-
-nftable rules live in `/etc/nftables.d/` that can be enabled with the `/etc/systemd/system/nft-table@.service`
-to manage various "drop-in" tables
-
-To make your own dummy interface:
-```bash
-$ nmcli connection add type dummy ifname <con> con-name <con> \
-    ipv4.method manual ipv4.addresses 169.254.X.Y/24 \
-    ipv6.method disabled
-```
-
 ### Flatpak
 
-For OBS capture, install `OBSVkCapture` from freedesktop.Platform and ObsStudio
-Also include `gstreamer-vaapi` from Freedesktop and `Plugins.Gstreamer` from ObsStudio
-You will need to install `MangoHud` `gamescope` `protonup-qt` manually
+#### Dark MOde
 
 For Dark Mode you'll need the following flatpaks for the correct runtime (assuming GNOME)
 
@@ -156,20 +155,6 @@ See the `themepak` script, which copies your GTK theme into the user folders
 ### Steam (Flatpak)
 
 See notes in `dots/scripts/gaming/README.md`
-
-### Moonlight
-
-Make sure you do not block the X11 or fallback x11 sockets for moonlight or else --grab won't work
-Sunshine Right-Alt tweak does not work because Wayland GNOME does not respond to the re-bound key.
-
-### Sunshine
-
-Be sure to add the [LizardByte Archlinux repository](https://github.com/LizardByte/pacman-repo)
-to `/etc/pacman.conf`
-
-Don't enable the user level systemd service - it's weird. Use our customer autostart-sunshine user service
-which calls through to the `restart-sunshine` script, which it expects to live in `${HOME}/.local/bin`
-The `restart-sunshine` script is unixy platform agnostic and will handle known quirks of sunshine
 
 ### Secure Boot
 
@@ -192,15 +177,6 @@ At any point if you are asked to "restore factory keys" or "reboot without savin
 - DO NOT REBOOT - IF YOU REBOOT YOU WILL LEAVE SETUP MODE
 - Go to the boot override and select your main boot device.
 - Verify you are in setup mode via `sbctl status` and enroll your keys
-
-### Picard
-
-Music is held by the `containers-media` user which runs containers for things like navidrome
-In order to run picard, you must either use a docker container or shell into the user.
-From your main user shell with X11 access, run `xhost +SI:localuser:containers-media`
-and then run picard with `DISPLAY=:0 picard` where picard may be the jailed script.
-
-After running, be sure to revoke xhost access with `xhost -SI:localuser:containers-media`
 
 ### Firmware updates
 
