@@ -42,6 +42,8 @@ _prep_network() {
 _check_user() {
   _require_nonroot || return 1
 
+  _add_userns --userns=auto
+
   return 0
 }
 

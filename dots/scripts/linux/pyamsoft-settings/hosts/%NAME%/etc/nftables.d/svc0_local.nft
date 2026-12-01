@@ -9,15 +9,13 @@ comment "svc0 interface: local machine only + DNS redirect"
   chain input {
     type filter hook input priority filter - 10; policy accept;
 
-    ip daddr 169.254.13.37 iifname "lo" accept comment "localhost svc0"
-    ip daddr 169.254.13.37 iifname "podman*" accept comment "podman svc0"
-    ip daddr 169.254.13.37 iifname "tailscale*" accept comment "tailscale svc0"
-    ip daddr 169.254.13.37 counter drop
+    ip daddr 169.254.53.35 iifname "lo" meta l4proto { tcp, udp } th dport 53 accept comment "localhost svc0 DNS"
+    ip daddr 169.254.53.35 counter reject
   }
 
   chain output {
     type nat hook output priority dstnat; policy accept;
 
-    ip daddr 169.254.13.37 meta l4proto { tcp, udp } th dport 53 redirect to :5335 comment "svc0 redirect DNS"
+    ip daddr 169.254.53.35 meta l4proto { tcp, udp } th dport 53 redirect to :5335 comment "svc0 redirect DNS"
   }
 }
