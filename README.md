@@ -26,6 +26,7 @@ To make your own dummy interface:
 ```bash
 $ nmcli connection add type dummy ifname <iface-name> con-name <connection-name> \
     ipv4.method manual ipv4.addresses 169.254.X.Y/24 \
+    ipv4.never-default true \
     ipv6.method disabled
 ```
 
