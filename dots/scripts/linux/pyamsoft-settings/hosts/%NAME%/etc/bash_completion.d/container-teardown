@@ -1,18 +1,44 @@
 # shellcheck shell=bash
 
-# bash completion support for containers script
-__container-teardown() {
-  COMPREPLY=()
-  local cur="${COMP_WORDS[COMP_CWORD]}"
+if ! declare -f __containers_names >/dev/null 2>&1; then
+  __containers_names() {
+    local cmd="$1"
+    local start="$2"
+    local name word used
+    local available=()
 
-  _reply() {
-    # shellcheck disable=SC2207
-    COMPREPLY=($(compgen -W "$1" -- "$2"))
+    for name in $("${cmd}" ps --noheading --format '{{ .Names }}'); do
+      used=0
+      for word in "${COMP_WORDS[@]:start:COMP_CWORD-start}"; do
+        if [ "${word}" = "${name}" ]; then
+          used=1
+          break
+        fi
+      done
+
+      if [ "${used}" -eq 0 ]; then
+        available+=("${name}")
+      fi
+    done
+
+    printf -- '%s\n' "${available[@]}"
+  }
+fi
+
+if ! declare -f __container-teardown >/dev/null 2>&1; then
+  __container-teardown() {
+    COMPREPLY=()
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local runtime="docker"
+
+    if command -v podman >/dev/null 2>&1; then
+      runtime="podman"
+    fi
+
+    mapfile -t COMPREPLY < <(compgen -W "$(__containers_names "${runtime}" 1)" -- "${cur}")
   }
 
-  _reply "$(podman ps --noheading --format '{{ .Names }}')" "${cur}"
-}
-
-complete -o bashdefault -o default -o nospace -F __container-teardown container-teardown
+  complete -o bashdefault -o default -F __container-teardown container-teardown
+fi
 
 # vim: set filetype=sh:
