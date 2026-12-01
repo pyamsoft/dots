@@ -1,0 +1,16 @@
+#!/usr/sbin/nft -f
+
+table inet dns_redirect
+delete table inet dns_redirect
+
+table inet dns_redirect {
+comment "Redirect local DNS :53 -> :5335"
+    chain output {
+      type nat hook output priority dstnat; policy accept;
+
+      ip daddr 127.0.0.1 meta l4proto { tcp, udp } th dport 53 redirect to :5335 comment "IPv4 loopback DNS"
+      ip6 daddr ::1 meta l4proto { tcp, udp } th dport 53 redirect to :5335 comment "IPv6 loopback DNS"
+
+      ip daddr 10.123.45.67 meta l4proto { tcp, udp } th dport 53 redirect to :5335 comment "IPv4 svc0 DNS"
+    }
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=nftables table %i
+Wants=network-pre.target
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nft -f /etc/nftables.d/%i.nft
+ExecReload=/usr/bin/nft -f /etc/nftables.d/%i.nft
+ExecStop=/usr/bin/nft delete table inet %i
+
+[Install]
+WantedBy=multi-user.target
