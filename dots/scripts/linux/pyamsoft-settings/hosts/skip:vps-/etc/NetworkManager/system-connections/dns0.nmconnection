@@ -1,8 +1,8 @@
 [connection]
-id=svc0
+id=dns0
 uuid=2b79d567-133f-46f7-934f-2d0af174cdd3
 type=dummy
-interface-name=svc0
+interface-name=dns0
 timestamp=1796089000
 
 [dummy]
