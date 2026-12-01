@@ -278,6 +278,10 @@ main() {
             # dispatcher.d scripts must be executable
             _package_install "${_specific_tag}" "${_file_dir}" "${_install_dir}" "${_file_name}" "755" "755" || return 1
             ;;
+          */NetworkManager/system-connections)
+            # system-connections must be 700->600
+            _package_install "${_specific_tag}" "${_file_dir}" "${_install_dir}" "${_file_name}" "700" "600" || return 1
+            ;;
           */sudoers.d)
             # sudoers requires readonly for everyone
             _package_install "${_specific_tag}" "${_file_dir}" "${_install_dir}" "${_file_name}" "700" "400" || return 1
