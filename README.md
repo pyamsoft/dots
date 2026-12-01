@@ -123,12 +123,19 @@ from the host into the container at `/run/busybox`. You can install all binary l
 
 #### Networking
 
-A dummy interface called `svc0` is setup via either NetworkManager system-connection or ifupdown
-The dummy interface lives on `169.254.13.37`
+A dummy interface called `dns0` is setup via either NetworkManager system-connection or ifupdown
+The dummy interface lives on `169.254.53.35`
 and can be used as the "inter container interface" mainly for things like using the host DNS caching
 
 nftable rules live in `/etc/nftables.d/` that can be enabled with the `/etc/systemd/system/nft-table@.service`
 to manage various "drop-in" tables
+
+To make your own dummy interface:
+```bash
+$ nmcli connection add type dummy ifname <con> con-name <con> \
+    ipv4.method manual ipv4.addresses 169.254.X.Y/24 \
+    ipv6.method disabled
+```
 
 ### Flatpak
 
