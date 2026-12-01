@@ -1,7 +1,8 @@
 # shellcheck shell=bash
 
 # bash completion support for containers script
-if ! declare -f __containers >/dev/null 2>&1; then
+
+if ! declare -f __containers_names >/dev/null 2>&1; then
   __containers_names() {
     local cmd="$1"
     local name word used
@@ -23,7 +24,9 @@ if ! declare -f __containers >/dev/null 2>&1; then
 
     printf -- '%s\n' "${available[@]}"
   }
+fi
 
+if ! declare -f __containers >/dev/null 2>&1; then
   __containers() {
     COMPREPLY=()
     local cur="${COMP_WORDS[COMP_CWORD]}"
