@@ -1,27 +1,41 @@
 # shellcheck shell=bash
 
+if ! declare -f __containers_names >/dev/null 2>&1; then
+  __containers_names() {
+    local cmd="$1"
+    local start="$2"
+    local name word used
+    local available=()
+
+    for name in $("${cmd}" ps --noheading --format '{{ .Names }}'); do
+      used=0
+      for word in "${COMP_WORDS[@]:start:COMP_CWORD-start}"; do
+        if [ "${word}" = "${name}" ]; then
+          used=1
+          break
+        fi
+      done
+
+      if [ "${used}" -eq 0 ]; then
+        available+=("${name}")
+      fi
+    done
+
+    printf -- '%s\n' "${available[@]}"
+  }
+fi
+
 if ! declare -f __teardown_container >/dev/null 2>&1; then
   __teardown_container() {
     COMPREPLY=()
     local cur="${COMP_WORDS[COMP_CWORD]}"
+    local runtime="docker"
 
-    _reply() {
-      # shellcheck disable=SC2207
-      COMPREPLY=($(compgen -W "$1" -- "$2"))
-    }
+    if command -v podman >/dev/null 2>&1; then
+      runtime="podman"
+    fi
 
-    _select() {
-      # Prefer podman, fallback docker
-      if command -v podman >/dev/null 2>&1; then
-        _reply "$(podman ps --noheading --format '{{ .Names }}')" "$1"
-      else
-        _reply "$(docker ps --format '{{ .Names }}')" "$1"
-      fi
-
-      return 0
-    }
-
-    _select "${cur}"
+    mapfile -t COMPREPLY < <(compgen -W "$(__containers_names "${runtime}" 1)" -- "${cur}")
   }
 
   complete -o bashdefault -o default -F __teardown_container container-teardown
