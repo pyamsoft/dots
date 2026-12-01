@@ -55,6 +55,7 @@ _prep_ports() {
   #
   # Immich
   _add_ports -p "127.0.0.1:2283:2283/tcp"
+  _add_ports -p "169.254.100.1:2283:2283/tcp"
   return 0
 }
 
