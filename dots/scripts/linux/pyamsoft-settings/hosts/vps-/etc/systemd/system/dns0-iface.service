@@ -1,0 +1,15 @@
+[Unit]
+Description=Dummy interface dns0
+Wants=network-pre.target
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/ip link add dns0 type dummy
+ExecStart=/usr/sbin/ip addr add 169.254.53.35/32 dev dns0
+ExecStart=/usr/sbin/ip link set dns0 up
+ExecStop=/usr/sbin/ip link del dns0
+
+[Install]
+WantedBy=multi-user.target
