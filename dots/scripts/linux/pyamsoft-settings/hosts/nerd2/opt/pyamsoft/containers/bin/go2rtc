@@ -19,14 +19,7 @@ _prep_env() {
 }
 
 _prep_network() {
-  # On linux, we attach to the HASS container
-  if _is_linux; then
-    # Piggyback onto the home-assistant network
-    _add_network --network="container:home-assistant"
-  else
-    # On MacOS we run standalone, just use host networking to keep things simple
-    _add_network --network="host"
-  fi
+  _add_network --network="host"
   return 0
 }
 
