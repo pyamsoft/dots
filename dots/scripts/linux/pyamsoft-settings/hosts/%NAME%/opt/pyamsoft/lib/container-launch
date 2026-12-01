@@ -691,26 +691,14 @@ __finalize_container_dns() {
     unset _net_arg
 
     if _has_network host; then
-      _log 'Ignoring local pasta DNS resolver - host networking already set'
+      _log 'Ignoring local DNS resolver - host networking already set'
     elif _has_network 'container:*'; then
-      _log 'Ignoring local pasta DNS resolver - container networking already set'
+      _log 'Ignoring local DNS resolver - container networking already set'
     elif [ "${_has_dns}" -eq 0 ]; then
-      # Add the "container local DNS"
-      # Many images hardcode Google which is lame.
-      # Avoid the Google upstream by strictly opting into one DNS
-      _local_dns=""
-
-      # Require Pasta DNS
-      if _is_podman; then
-        _local_dns="169.254.1.1"
-      fi
-
-      if [ -n "${_local_dns}" ]; then
-        _log 'Using local pasta DNS resolver at %s' "${_local_dns}"
-        _add_network --dns "${_local_dns}"
-      else
-        _elog 'Unable to discover the "container DNS resolver". Using image defaults'
-      fi
+      # Route directly to the host machine DNS which lives on svc0 (169.254.13.37)
+      _local_dns="169.254.13.37"
+      _log 'Using svc0 DNS resolver at %s' "${_local_dns}"
+      _add_network --dns "${_local_dns}"
       unset _local_dns
     else
       _log 'Ignoring local DNS resolver - custom DNS already set'
