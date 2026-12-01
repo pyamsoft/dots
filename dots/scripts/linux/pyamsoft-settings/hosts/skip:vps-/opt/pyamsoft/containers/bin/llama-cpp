@@ -22,7 +22,6 @@ _prep_network() {
 }
 
 _prep_mounts() {
-  _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/models" "/models" || return 1
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/cache" "/root/.cache" || return 1
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/presets" "/presets" || return 1
 
@@ -53,10 +52,17 @@ _check_user() {
 
 _finalize() {
   # ROCM and GPU
-  _add_rc --device "/dev/kfd:/dev/kfd"
-  _add_rc --device "/dev/dri:/dev/dri"
-  _add_rc --group-add="$(_get_gid_for_group "render")"
-  _add_rc --group-add="$(_get_gid_for_group "video")"
+  if [ -e /dev/kfd ]; then
+    _add_rc --device "/dev/kfd:/dev/kfd"
+  fi
+  if [ -d /dev/dri ]; then
+    _add_rc --device "/dev/dri:/dev/dri"
+  fi
+
+  if _is_linux; then
+    _add_rc --group-add="$(_get_gid_for_group "render")"
+    _add_rc --group-add="$(_get_gid_for_group "video")"
+  fi
 
   # Can run as read-only root
   _add_rc --read-only
