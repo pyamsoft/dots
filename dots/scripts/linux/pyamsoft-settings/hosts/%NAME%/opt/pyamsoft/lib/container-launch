@@ -661,8 +661,6 @@ __finalize_network_routes() {
       _log 'Ignoring host routes. Container networking is already set.'
     elif ! _is_macos_container; then
       _add_network --add-host "localhost:127.0.0.1"
-      _add_network --add-host "host.containers.internal:host-gateway"
-      _add_network --add-host "host.docker.internal:host-gateway"
     fi
   fi
 
