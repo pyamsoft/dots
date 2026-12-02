@@ -46,7 +46,11 @@ _prep_env() {
 }
 
 _prep_network() {
-  _network_isolate || return 1
+  if _is_podman; then
+    _add_network --network=pasta
+  elif _is_docker; then
+    _add_network --network=bridge
+  fi
 
   return 0
 }
