@@ -54,7 +54,7 @@ _prep_network() {
   if _is_docker; then
     _add_network --network=docker
   elif _is_podman; then
-    _add_network --network=podman
+    _add_network --network=pasta
   fi
 
   return 0
