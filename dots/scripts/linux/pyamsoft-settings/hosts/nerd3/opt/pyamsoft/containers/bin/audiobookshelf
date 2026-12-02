@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="audiobookshelf"
 IMAGE="ghcr.io/advplyr/audiobookshelf"
-TAG="2.38.0"
+NAME="${NAME:-audiobookshelf}"
+TAG="${TAG:-2.38.0}"
 
 _prep_mounts() {
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/metadata" "/metadata" || return 1

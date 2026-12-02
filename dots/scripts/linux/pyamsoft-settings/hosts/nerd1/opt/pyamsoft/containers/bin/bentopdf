@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="bentopdf"
 IMAGE="ghcr.io/alam00000/bentopdf-simple"
-TAG="v2.8.12"
+NAME="${NAME:-bentopdf}"
+TAG="${TAG:-v2.8.12}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

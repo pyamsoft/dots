@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="samba"
 IMAGE="docker.io/dockurr/samba"
-TAG="4.23.10"
+NAME="${NAME:-samba}"
+TAG="${TAG:-4.23.10}"
 
 _prep_mounts() {
   # Share folders are optionally symlinks to another mass storage drive

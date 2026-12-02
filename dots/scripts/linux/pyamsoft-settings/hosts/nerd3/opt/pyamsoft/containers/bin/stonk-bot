@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="stonk-bot"
 IMAGE="localhost/pyamsoft/stonk-bot"
-TAG="latest"
+NAME="${NAME:-stonk-bot}"
+TAG="${TAG:-latest}"
 
 CONTAINER_REQUIRE_INIT=1
 CONTAINER_REQUIRE_RUNCONF=0

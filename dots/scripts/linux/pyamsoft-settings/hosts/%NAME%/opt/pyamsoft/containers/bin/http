@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="httpie"
 IMAGE="docker.io/alpine/httpie"
-TAG="3.2.4"
+NAME="${NAME:-httpie}"
+TAG="${TAG:-3.2.4}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

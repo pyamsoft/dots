@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="esphome"
 IMAGE="ghcr.io/esphome/esphome"
-TAG="2026.11.0"
+NAME="${NAME:-esphome}"
+TAG="${TAG:-2026.11.0}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

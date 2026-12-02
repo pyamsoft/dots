@@ -4,10 +4,10 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="crowdsec"
-IMAGE="docker.io/crowdsecurity/crowdsec"
 # -debian images support journalctl
-TAG="v1.8.2-debian"
+IMAGE="docker.io/crowdsecurity/crowdsec"
+NAME="${NAME:-crowdsec}"
+TAG="${TAG:-v1.8.2-debian}"
 
 ##
 # lapi - Crowdsec LAPI central instance

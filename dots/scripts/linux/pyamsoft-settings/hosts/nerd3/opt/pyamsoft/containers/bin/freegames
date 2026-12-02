@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="freegames"
 IMAGE="ghcr.io/vogler/free-games-claimer"
-TAG="dev"
+NAME="${NAME:-freegames}"
+TAG="${TAG:-dev}"
 
 CONTAINER_PULL_POLICY="newer"
 

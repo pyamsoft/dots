@@ -4,13 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-# Since this container is more of a "library", we could potentially have many instances
-# as such, we do NOT need to enforce a hard-set name. A caller could override this by passing NAME=
-# themselves when invoking this script.
-NAME="${NAME:-wireguard}"
-
 IMAGE="ghcr.io/linuxserver/wireguard"
-TAG="1.0.20260223"
+NAME="${NAME:-wireguard}"
+TAG="${TAG:-1.0.20260223}"
 
 CONTAINER_NETWORK_HOST_ROUTE=0
 CONTAINER_DNS_RESOLVER=0

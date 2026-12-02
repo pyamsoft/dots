@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="immich-machine-learning"
 IMAGE="ghcr.io/immich-app/immich-machine-learning"
-TAG="v3.4.2"
+NAME="${NAME:-immich-machine-learning}"
+TAG="${TAG:-v3.4.2}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

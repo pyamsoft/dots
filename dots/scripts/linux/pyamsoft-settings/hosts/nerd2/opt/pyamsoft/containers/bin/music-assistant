@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="music-assistant"
 IMAGE="ghcr.io/music-assistant/server"
-TAG="2.10.13"
+NAME="${NAME:-music-assistant}"
+TAG="${TAG:-2.10.13}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="openrct2-server"
 IMAGE="localhost/pyamsoft/openrct2"
-TAG="latest" # built from 0.4.7
+NAME="${NAME:-openrct2-server}"
+TAG="${TAG:-latest}" # built from 0.4.7
 
 CONTAINER_REQUIRE_INIT=1
 CONTAINER_PULL_POLICY="newer"

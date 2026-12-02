@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="matter"
 IMAGE="ghcr.io/matter-js/matterjs-server"
-TAG="1.6.0"
+NAME="${NAME:-matter}"
+TAG="${TAG:-1.6.0}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 CONTAINER_REQUIRE_INIT=0

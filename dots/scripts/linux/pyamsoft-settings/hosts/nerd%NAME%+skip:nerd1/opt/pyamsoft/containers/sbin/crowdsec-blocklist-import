@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="crowdsec-blocklist-import"
 IMAGE="ghcr.io/wolffcatskyy/crowdsec-blocklist-import"
-TAG="3.9.0"
+NAME="${NAME:-crowdsec-blocklist-import}"
+TAG="${TAG:-3.9.0}"
 
 _prep_mounts() {
   return 0

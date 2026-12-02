@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="ddns"
 IMAGE="docker.io/favonia/cloudflare-ddns"
-TAG="1.18.0"
+NAME="${NAME:-ddns}"
+TAG="${TAG:-1.18.0}"
 
 # IPv6 support
 CONTAINER_NETWORK_IP6=1

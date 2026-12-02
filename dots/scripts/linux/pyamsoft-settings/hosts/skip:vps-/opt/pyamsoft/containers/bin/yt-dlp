@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="yt-dlp"
 IMAGE="ghcr.io/jauderho/yt-dlp"
-TAG="2026.11.23"
+NAME="${NAME:-yt-dlp}"
+TAG="${TAG:-2026.11.23}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 CONTAINER_UNIQUE_NAME=1

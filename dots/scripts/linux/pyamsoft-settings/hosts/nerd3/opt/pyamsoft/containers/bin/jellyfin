@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="jellyfin"
 IMAGE="docker.io/jellyfin/jellyfin"
-TAG="12.4"
+NAME="${NAME:-jellyfin}"
+TAG="${TAG:-12.4}"
 
 _prep_mounts() {
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/cache" "/cache" || return 1

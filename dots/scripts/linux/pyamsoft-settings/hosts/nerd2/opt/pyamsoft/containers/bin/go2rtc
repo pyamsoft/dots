@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="go2rtc"
 IMAGE="ghcr.io/alexxit/go2rtc"
-TAG="1.9.15-hardware"
+NAME="${NAME:-go2rtc}"
+TAG="${TAG:-1.9.15-hardware}"
 
 _prep_mounts() {
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/config" "/config" || return 1

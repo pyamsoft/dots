@@ -4,13 +4,14 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="piper"
 if _is_arch_arm; then
   IMAGE="docker.io/homeassistant/aarch64-addon-piper"
 else
   IMAGE="docker.io/homeassistant/amd64-addon-piper"
 fi
-TAG="2.5.2"
+
+NAME="${NAME:-piper}"
+TAG="${TAG:-2.5.2}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 CONTAINER_REQUIRE_INIT=1

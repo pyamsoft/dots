@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="mousewatch"
 IMAGE="localhost/pyamsoft/mousewatch"
-TAG="latest"
+NAME="${NAME:-mousewatch}"
+TAG="${TAG:-latest}"
 
 CONTAINER_REQUIRE_INIT=1
 CONTAINER_REQUIRE_RUNCONF=0

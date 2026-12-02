@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-NAME="nut-upsd"
 IMAGE="docker.io/instantlinux/nut-upsd"
-TAG="2.8.5-r1"
+NAME="${NAME:-nut-upsd}"
+TAG="${TAG:-2.8.5-r1}"
 
 _prep_mounts() {
   # Writeable destinations so we can use readonly
