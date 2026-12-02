@@ -5,19 +5,12 @@
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
 IMAGE="ghcr.io/ggml-org/llama.cpp"
-
-# Since this container is more of a "library", we could potentially have many instances
-# as such, we do NOT need to enforce a hard-set name. A caller could override this by passing NAME=
-# themselves when invoking this script.
 NAME="${NAME:-llama-cpp}"
-
-# Since this container is more of a "library", we could potentially have many instances
-# as such, we do NOT need to enforce a hard-set name. A caller could override this by passing TAG=
-# themselves when invoking this script.
 TAG="${TAG:-server-vulkan-v1.1.0}"
 
 _prep_network() {
-  _log 'Setup your network specifics in the runconfig.env'
+  _network_isolate || return 1
+
   return 0
 }
 
