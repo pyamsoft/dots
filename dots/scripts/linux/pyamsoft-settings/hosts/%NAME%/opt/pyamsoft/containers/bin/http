@@ -42,7 +42,12 @@ _prep_network() {
 _check_user() {
   _require_nonroot || return 1
 
-  _add_userns --userns=auto
+  if _is_podman; then
+    # Completely isolate the userns
+    if _is_linux; then
+      _add_userns --userns=auto
+    fi
+  fi
 
   return 0
 }
