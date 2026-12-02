@@ -1,0 +1,11 @@
+# shellcheck shell=bash
+
+if command -v ls >/dev/null 2>&1; then
+  # Quick ls
+  alias ll="ls -l"
+  alias la="ls -A"
+  alias lla="ls -Al"
+  alias lal="ls -Al"
+fi
+
+# vim: set filetype=sh :

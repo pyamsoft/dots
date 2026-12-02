@@ -1,0 +1,7 @@
+# shellcheck shell=bash
+
+if command -v rm >/dev/null 2>&1; then
+  alias rm="rm -iv"
+fi
+
+# vim: set filetype=sh :

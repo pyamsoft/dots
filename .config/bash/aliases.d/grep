@@ -1,0 +1,8 @@
+# shellcheck shell=bash
+
+if command -v grep >/dev/null 2>&1; then
+  # Grep with colors
+  alias grep="grep --color=auto "
+fi
+
+# vim: set filetype=sh :

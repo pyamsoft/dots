@@ -1,0 +1,7 @@
+# shellcheck shell=bash
+
+if command -v du >/dev/null 2>&1; then
+  alias du="du -ch"
+fi
+
+# vim: set filetype=sh :

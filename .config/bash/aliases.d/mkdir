@@ -1,0 +1,7 @@
+# shellcheck shell=bash
+
+if command -v mkdir >/dev/null 2>&1; then
+  alias mkdir="mkdir -vp"
+fi
+
+# vim: set filetype=sh :
