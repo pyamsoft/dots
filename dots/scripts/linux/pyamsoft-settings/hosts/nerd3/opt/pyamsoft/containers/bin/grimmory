@@ -19,6 +19,10 @@ _prep_mounts() {
 }
 
 _prep_caps() {
+  # Needed for s6
+  _add_caps --cap-add CHOWN
+  _add_caps --cap-add SETGID
+  _add_caps --cap-add SETUID
   return 0
 }
 
@@ -53,8 +57,7 @@ _check_user() {
 }
 
 _finalize() {
-  _add_rc --read-only
-
+  # _add_rc --read-only
   return 0
 }
 
