@@ -2,7 +2,7 @@
 id=hass0
 uuid=b53d02e4-b235-4011-a4d9-e02880023b71
 type=dummy
-interface-name=hass-shared0
+interface-name=hass0
 
 [dummy]
 
