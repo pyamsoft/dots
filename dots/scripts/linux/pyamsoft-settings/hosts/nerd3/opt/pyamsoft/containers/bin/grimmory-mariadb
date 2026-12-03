@@ -1,0 +1,6 @@
+#!/bin/sh
+
+TAG="${TAG:-11.4.5}"
+export TAG
+
+exec "${PYAMSOFT_PATH}/containers/bin/mariadb" "$@"

@@ -688,17 +688,17 @@ __finalize_container_dns() {
     unset _net_arg
 
     if _has_network host; then
-      _log 'Ignoring local DNS resolver - host networking already set'
+      _log 'Ignoring dns0 DNS resolver - host networking already set'
     elif _has_network 'container:*'; then
-      _log 'Ignoring local DNS resolver - container networking already set'
+      _log 'Ignoring dns0 DNS resolver - container networking already set'
     elif [ "${_has_dns}" -eq 0 ]; then
-      # Route directly to the host machine DNS which lives on svc0 (169.254.53.35)
+      # Route directly to the host machine DNS which lives on dns0 (169.254.53.35)
       _local_dns="169.254.53.35"
-      _log 'Using svc0 DNS resolver at %s' "${_local_dns}"
+      _log 'Using dns0 DNS resolver at %s' "${_local_dns}"
       _add_network --dns "${_local_dns}"
       unset _local_dns
     else
-      _log 'Ignoring local DNS resolver - custom DNS already set'
+      _log 'Ignoring dns0 DNS resolver - custom DNS already set'
     fi
   fi
   unset _has_dns
