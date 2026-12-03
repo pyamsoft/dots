@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/common
 . "${PYAMSOFT_PATH}/lib/common"
 
+set -f
+
 NAME="$(basename "$0")"
 
 _prune() {
@@ -63,12 +65,17 @@ main() {
   fi
 
   # Any containers delegates
-  for _container_delegate_user in /home/containers-*; do
+  set +f
+  _container_delegate_homes="$(printf -- '%s\n' /home/containers-*)"
+  set -f
+
+  for _container_delegate_user in ${_container_delegate_homes}; do
     _container_delegate_user="$(basename "${_container_delegate_user}")"
     _act "$1" "${_container_delegate_user}" || return 1
     unset _container_delegate_user
   done
   unset _container_delegate_user
+  unset _container_delegate_homes
 
   return 0
 }
