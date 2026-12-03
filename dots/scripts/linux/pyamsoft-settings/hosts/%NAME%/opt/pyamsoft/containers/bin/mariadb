@@ -56,8 +56,7 @@ _check_user() {
 }
 
 _finalize() {
-  _add_rc --read-only
-
+  # _add_rc --read-only
   return 0
 }
 
