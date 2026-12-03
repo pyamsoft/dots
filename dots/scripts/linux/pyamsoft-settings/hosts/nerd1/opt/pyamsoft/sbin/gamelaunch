@@ -6,6 +6,8 @@
 # shellcheck source=/opt/pyamsoft/lib/common
 . "${PYAMSOFT_PATH}/lib/common"
 
+set -f
+
 NAME="$(basename "$0")"
 
 __grant_candidates=""
@@ -39,7 +41,12 @@ _check_user() {
 
 _grant_joystick() {
   # Find all candidate input devices
-  for _dev in /dev/input/js* /dev/input/event*; do
+
+  set +f
+  _all_devices="$(printf -- '%s %s' /dev/input/js* /dev/input/event*)"
+  set -f
+
+  for _dev in ${_all_devices}; do
     # Device must exist and it must identify as a joystick
     if [ -e "${_dev}" ] && udevadm info "${_dev}" | grep -q '^E: ID_INPUT_JOYSTICK=1$' >/dev/null 2>&1; then
       if [ -z "${__grant_candidates}" ]; then
@@ -51,6 +58,7 @@ _grant_joystick() {
     unset _dev
   done
   unset _dev
+  unset _all_devices
 
   return 0
 }

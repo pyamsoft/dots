@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 # Define a basename here, which will be re-evaluated later once a MODE is defined
 BASENAME="beszel"
 NAME="${NAME:-${BASENAME}}"

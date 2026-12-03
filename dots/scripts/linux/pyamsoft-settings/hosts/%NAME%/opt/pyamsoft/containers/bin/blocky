@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="docker.io/spx01/blocky"
 NAME="${NAME:-blocky}"
 TAG="${TAG:-v0.37.0}"

@@ -1,5 +1,11 @@
 #!/bin/sh
 
+# Source our common library
+# shellcheck source=/opt/pyamsoft/lib/common
+. "${PYAMSOFT_PATH}/lib/common"
+
+set -f
+
 # Send a notify message or log to the console when migration is needed
 __notify_migrate() {
   _migrate_pak="$1"
@@ -33,7 +39,9 @@ _warn_outdated() {
   _warn_name="$2"
   _warn_path="$3"
 
+  set +f
   _dir="$(printf -- '%s' "/etc/systemd/system/local-fs.target.wants/tmpfs-mounter@${_warn_path}"*"-caches:mode\x3d0700\x2cnoexec.service")"
+  set -f
 
   case "${_dir}" in
   *\**)

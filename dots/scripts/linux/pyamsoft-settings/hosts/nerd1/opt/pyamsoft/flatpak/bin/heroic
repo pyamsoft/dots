@@ -1,12 +1,11 @@
 #!/bin/sh
 
-NAME="heroic"
-
-# Source our common library
-# shellcheck source=/opt/pyamsoft/lib/common
-. "${PYAMSOFT_PATH}/lib/common"
 # shellcheck source=/opt/pyamsoft/flatpak/lib/common
 . "${PYAMSOFT_PATH}/flatpak/lib/common"
+
+set -f
+
+NAME="heroic"
 
 readonly _pak="com.heroicgameslauncher.hgl"
 

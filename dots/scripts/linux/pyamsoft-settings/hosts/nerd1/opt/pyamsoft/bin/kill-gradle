@@ -1,5 +1,13 @@
 #!/bin/sh
 
+# Source our common library
+# shellcheck source=/opt/pyamsoft/lib/common
+. "${PYAMSOFT_PATH}/lib/common"
+
+set -f
+
+NAME="$(basename "$0")"
+
 # Don't kill ourselves
 readonly self_pid="$$"
 
@@ -20,9 +28,9 @@ _killa() {
 
     if [ -n "${clean_pids}" ]; then
       if [ "${_as_root}" -eq 1 ]; then
-        printf -- '[ROOT] Killing process %s\n' "${_process}" "${clean_pids}"
+        _log '[ROOT] Killing process %s' "${_process} ${clean_pids}"
       else
-        printf -- 'Killing process %s\n' "${_process}" "${clean_pids}"
+        _log 'Killing process %s' "${_process} ${clean_pids}"
       fi
 
       # Don't quote so that multiple PIDs can be killed
@@ -45,9 +53,9 @@ _killa() {
       fi
     else
       if [ "${_as_root}" -eq 1 ]; then
-        printf -- '[ROOT] %s not running.\n' "${_process}"
+        _elog '[ROOT] %s not running.' "${_process}"
       else
-        printf -- '%s not running.\n' "${_process}"
+        _elog '%s not running.' "${_process}"
       fi
     fi
 
@@ -55,9 +63,9 @@ _killa() {
     unset clean_pids
   else
     if [ "${_as_root}" -eq 1 ]; then
-      printf -- '[ROOT] %s not running.\n' "${_process}"
+      _elog '[ROOT] %s not running.' "${_process}"
     else
-      printf -- '%s not running.\n' "${_process}"
+      _elog '%s not running.' "${_process}"
     fi
   fi
 
@@ -88,19 +96,19 @@ main() {
   fi
 
   if [ "${_wait}" = "wait" ]; then
-    printf -- 'Waiting before kill 3s...\n'
+    _log 'Waiting before kill 3s...'
     sleep 3s || {
-      printf -- 'Failed to wait before kill.\n'
+      _elog 'Failed to wait before kill.'
       return 1
     }
   fi
 
   _root=0
-  if [ "$(basename "$0")" = "kill-gradle" ]; then
+  if [ "${NAME}" = "kill-gradle" ]; then
     _killa "GradleDaemon" "${_force}" "${_root}" || return 1
   else
     if [ -z "${GAMER}" ]; then
-      printf -- 'Running kill as root.\n'
+      _log 'Running kill as root.'
       _root=1
     else
       _root=0

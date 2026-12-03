@@ -1,12 +1,11 @@
 #!/bin/sh
 
-NAME="android-studio"
-
-# Source our common library
-# shellcheck source=/opt/pyamsoft/lib/common
-. "${PYAMSOFT_PATH}/lib/common"
 # shellcheck source=/opt/pyamsoft/flatpak/lib/common
 . "${PYAMSOFT_PATH}/flatpak/lib/common"
+
+set -f
+
+NAME="android-studio"
 
 readonly _pak="com.google.AndroidStudio"
 

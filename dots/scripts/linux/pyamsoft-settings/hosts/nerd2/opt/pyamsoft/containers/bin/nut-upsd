@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="docker.io/instantlinux/nut-upsd"
 NAME="${NAME:-nut-upsd}"
 TAG="${TAG:-2.8.5-r1}"

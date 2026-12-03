@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -f
+
 NAME="caddy-internal"
 export NAME
 

@@ -9,6 +9,8 @@
 # shellcheck source=/opt/pyamsoft/lib/common
 . "${PYAMSOFT_PATH}/lib/common"
 
+set -f
+
 NAME="$(/bin/basename "$0")"
 
 readonly VERSION="0.0.2"
@@ -53,15 +55,15 @@ main() {
   # Split the instance by colon
   # First found is the user
   # Everything else is path and options
-  _user=${_instance%%:*}
-  _rest=${_instance#*:}
+  _user="${_instance%%:*}"
+  _rest="${_instance#*:}"
 
   # Then split the rest into path and options
   # If options have embedded colons for path mounts, keep them
   case "$_rest" in
   *:*)
-    _path=${_rest%%:*}
-    _options=${_rest#*:}
+    _path="${_rest%%:*}"
+    _options="${_rest#*:}"
     ;;
   *)
     _path=${_rest}

@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 if _is_arch_arm; then
   IMAGE="docker.io/homeassistant/aarch64-addon-whisper"
 else

@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="docker.io/favonia/cloudflare-ddns"
 NAME="${NAME:-ddns}"
 TAG="${TAG:-1.18.0}"

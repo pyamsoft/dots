@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="lscr.io/linuxserver/mariadb"
 NAME="${NAME:-mariadb}"
 TAG="${TAG:-11.8.10}"

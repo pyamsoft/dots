@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="docker.io/twinproduction/gatus"
 NAME="${NAME:-gatus}"
 TAG="${TAG:-v5.38.0}"

@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="docker.io/library/eclipse-mosquitto"
 NAME="${NAME:-mosquitto}"
 TAG="${TAG:-2.1.4-alpine}"

@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-util
 . "${PYAMSOFT_PATH}/lib/container-util"
 
+set -f
+
 NAME="$(basename "$0")"
 
 _check() {

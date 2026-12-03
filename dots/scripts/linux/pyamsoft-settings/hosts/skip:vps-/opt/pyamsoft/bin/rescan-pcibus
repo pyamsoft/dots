@@ -16,6 +16,8 @@
 # shellcheck source=/opt/pyamsoft/lib/common
 . "${PYAMSOFT_PATH}/lib/common"
 
+set -f
+
 NAME="$(basename "$0")"
 
 _force_rescan() {
@@ -35,7 +37,11 @@ _force_rescan() {
 }
 
 _attempt_rescans() {
-  for d in /sys/devices/pci*/pci_bus/*/rescan; do
+  set +f
+  _devices="$(printf -- '%s' /sys/devices/pci*/pci_bus/*/rescan)"
+  set -f
+
+  for d in ${_devices}; do
     if [ -f "${d}" ]; then
       # Don't stop if one errors, just keep going
       _force_rescan "${d}"
@@ -43,6 +49,7 @@ _attempt_rescans() {
     unset d
   done
   unset d
+  unset _devices
 
   return 0
 }

@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="ghcr.io/alexxit/go2rtc"
 NAME="${NAME:-go2rtc}"
 TAG="${TAG:-1.9.15-hardware}"

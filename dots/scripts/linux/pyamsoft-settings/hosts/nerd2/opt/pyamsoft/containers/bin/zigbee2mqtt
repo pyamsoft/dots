@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
+set -f
+
 IMAGE="ghcr.io/koenkk/zigbee2mqtt"
 NAME="${NAME:-zigbee2mqtt}"
 TAG="${TAG:-2.14.3}"

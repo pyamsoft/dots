@@ -1,5 +1,10 @@
 #!/bin/sh
 
+set -f
+
+NAME="grimmory-mariadb"
+export NAME
+
 TAG="${TAG:-11.4.5}"
 export TAG
 

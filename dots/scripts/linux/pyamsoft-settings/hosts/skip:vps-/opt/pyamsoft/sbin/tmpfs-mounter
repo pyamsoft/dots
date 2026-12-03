@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/common
 . "${PYAMSOFT_PATH}/lib/common"
 
+set -f
+
 NAME="$(/bin/basename "$0")"
 
 readonly VERSION="0.0.2"
