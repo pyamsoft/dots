@@ -11,7 +11,7 @@ NAME="${NAME:-grimmory}"
 TAG="${TAG:-latest}"
 
 _prep_mounts() {
-  _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/data" "/data" || return 1
+  _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/data" "/app/data" || return 1
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/books" "/books" || return 1
   _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/bookdrop" "/bookdrop" || return 1
 
@@ -27,8 +27,9 @@ _prep_caps() {
 }
 
 _prep_env() {
-  _add_env -e USER_ID="$(id -u)"
-  _add_env -e GROUP_ID="$(id -g)"
+  # For now run as root to match grimmory-mariadb
+  _add_env -e USER_ID="0"
+  _add_env -e GROUP_ID="0"
 
   _add_env -e DATABASE_URL="jdbc:mariadb://127.0.0.1:3306/grimmory"
   _add_env -e SERVER_PORT=6060
@@ -57,6 +58,7 @@ _check_user() {
 }
 
 _finalize() {
+  # S6 must be able to read
   # _add_rc --read-only
   return 0
 }
