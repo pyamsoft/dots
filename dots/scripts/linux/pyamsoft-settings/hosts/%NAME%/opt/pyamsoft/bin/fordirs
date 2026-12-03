@@ -4,21 +4,37 @@
 # shellcheck source=/opt/pyamsoft/lib/common
 . "${PYAMSOFT_PATH}/lib/common"
 
+set -f
+
 NAME="$(basename "$0")"
 
-for adir in ./*/; do
-  cd "${adir}" || {
-    _elog 'Failed to cd into %s' "${adir}"
-    exit 1
-  }
+main() {
+  set +f
+  for adir in ./*/; do
+    set -f
 
-  eval "$*" || {
-    _elog 'Eval of command failed: "%s"' "$*"
-    exit 2
-  }
+    cd "${adir}" || {
+      _elog 'Failed to cd into %s' "${adir}"
+      return 1
+    }
 
-  cd .. || {
-    _elog 'Failed to cd out of %s' "${adir}"
-    exit 1
-  }
-done
+    eval "$*" || {
+      _elog 'Eval of command failed: "%s"' "$*"
+      return 2
+    }
+
+    cd .. || {
+      _elog 'Failed to cd out of %s' "${adir}"
+      return 1
+    }
+
+    set +f
+  done
+  set -f
+  unset adir
+
+  return 0
+}
+
+main "$@"
+exit "$?"

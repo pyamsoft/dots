@@ -4,6 +4,8 @@
 # shellcheck source=/opt/pyamsoft/lib/container-util
 . "${PYAMSOFT_PATH}/lib/container-util"
 
+set -f
+
 NAME="container-checkupd"
 
 # Don't look up the same container but with different versions more than once
