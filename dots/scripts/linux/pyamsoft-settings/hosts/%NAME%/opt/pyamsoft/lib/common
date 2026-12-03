@@ -1,5 +1,8 @@
 #!/bin/sh
 
+# Disable file path expansion
+set -f
+
 NAME="${NAME:-}"
 
 ## Defaults

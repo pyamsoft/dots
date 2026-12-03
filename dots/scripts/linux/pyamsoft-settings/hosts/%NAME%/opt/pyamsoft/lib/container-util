@@ -1,0 +1,287 @@
+#!/bin/sh
+
+# Source our common library
+# shellcheck source=/opt/pyamsoft/lib/common
+. "${PYAMSOFT_PATH}/lib/common"
+
+# Disable file path expansion
+set -f
+
+# Run the container network with IPv6 if using a custom isolated network
+CONTAINER_NETWORK_IP6="${CONTAINER_NETWORK_IP6:-0}"
+
+# The container runtime command
+CONTAINER_CMD="${CONTAINER_CMD:-}"
+
+## Check if container is "podman"
+_is_podman() {
+  [ "${CONTAINER_CMD}" = "podman" ]
+}
+
+## Check if container is "docker"
+_is_docker() {
+  [ "${CONTAINER_CMD}" = "docker" ]
+}
+
+## Check if container is "container" (on MacOS)
+_is_macos_container() {
+  _is_macos && [ "${CONTAINER_CMD}" = "container" ]
+}
+
+## Check if CMD is atleast version "$1"
+_is_cmd_version_atleast() {
+  _expect_v="$1"
+
+  if [ -z "${__container_version}" ]; then
+    __container_version="$("${CONTAINER_CMD}" --version 2>/dev/null)"
+  fi
+
+  # Fun with awk :)
+  #
+  # - make sure the version string is numbers and dots
+  # - split the HAS by . -> h
+  # - split the EXPECT by . -> e
+  # - if h (X.Y.Z) >= e (X.Y.Z) we are good
+  __VCMP_HAS="${__container_version}" __VCMP_EXP=${_expect_v} awk 'BEGIN {
+    if (!match(ENVIRON["__VCMP_HAS"], /[0-9]+(\.[0-9]+)+/)) {
+      exit 0;
+    }
+
+    split(substr(ENVIRON["__VCMP_HAS"], RSTART, RLENGTH), h, ".");
+    split(ENVIRON["__VCMP_EXP"], e, ".");
+    for (i = 1; i <= 3; ++i) {
+      if (h[i] == "" || e[i] == "") {
+        exit 0;
+      }
+
+      if (h[i] + 0 > e[i] + 0) {
+        exit 0;
+      }
+
+      if (h[i] + 0 < e[i] + 0) {
+        exit 1;
+      }
+    }
+
+    exit 0;
+  }'
+
+  return "$?"
+}
+
+##
+# Various arguments may NOT be available if the container is setup to use inter-container networking
+# --network="container:<something>"
+# --network="host"
+#
+# $1 the filter, like "host" or "container:*"
+_has_network() {
+  _has_cn=0
+  _has_previous_network_arg=0
+  for _net_arg in ${CONTAINER_NETWORK}; do
+    # We want the glob to evaluate for things like 'container:*'
+    # shellcheck disable=SC2254
+    case "${_net_arg}" in
+    --network=$1)
+      # We have container networking, do NOT add hostname
+      _has_previous_network_arg=0
+      _has_cn=1
+      break
+      ;;
+    --network)
+      _has_previous_network_arg=1
+      ;;
+    $1)
+      if [ "${_has_previous_network_arg}" -eq 1 ]; then
+        # We have container networking, do NOT add hostname
+        _has_cn=1
+        break
+      fi
+      _has_previous_network_arg=0
+      ;;
+    *)
+      _has_previous_network_arg=0
+      ;;
+    esac
+    unset _net_arg
+  done
+  unset _net_arg
+  unset _has_previous_network_arg
+
+  if [ "${_has_cn}" -eq 0 ]; then
+    unset _has_cn
+    # False
+    return 1
+  else
+    unset _has_cn
+    # True
+    return 0
+  fi
+}
+
+_require_root() {
+  if ! _is_root; then
+    _elog 'You must run this as a rootfull container'
+    return 1
+  fi
+
+  return 0
+}
+
+_require_nonroot() {
+  if _is_root; then
+    _elog 'You must run this as a rootless container'
+    return 1
+  fi
+
+  return 0
+}
+
+##
+# Create a new isolated bridge network
+#
+# Defaults to isolated containers with no inter-container DNS
+#
+# $1 name (optional defaults to container)
+# $@ other options to pass to network create (for the CONTAINER_CMD)
+_create_bridge_network() {
+  _create_bridge_name="$1"
+
+  if [ -z "${_create_bridge_name}" ]; then
+    _elog 'Must call _create_bridge_network with at least network name'
+
+    unset _create_bridge_name
+    return 1
+  fi
+
+  # Rest are options directly
+  shift
+
+  ## There must be a better way to do this :)
+  #
+  # But until there is not we can yolo create by first deleting an existing network :)
+  # silence any potential issues because we don't "really" care about this
+  # we care about failure to create afterwards
+  "${CONTAINER_CMD}" network rm --force "${_create_bridge_name}" >/dev/null 2>&1
+
+  # Create our own network
+  if _is_podman; then
+    # We always want strict isolation
+    # We always want to disable DNS
+    if [ "${CONTAINER_NETWORK_IP6}" -ne 0 ]; then
+      if _is_root; then
+        set -- "$@" --opt isolate=strict --ipv6
+      else
+        set -- "$@" --opt isolate=strict --ipv6 --disable-dns
+      fi
+    else
+      if _is_root; then
+        set -- "$@" --opt isolate=strict
+      else
+        set -- "$@" --opt isolate=strict --disable-dns
+      fi
+    fi
+
+    # Podman can "ignore" networks with the same name
+    if "${CONTAINER_CMD}" network create --driver bridge "$@" -- "${_create_bridge_name}" >/dev/null; then
+      if [ "$#" -ne 0 ]; then
+        _log "Created isolated network with options: %s (%s)" "${_create_bridge_name}" "$*"
+      else
+        _log "Created isolated network with options: %s" "${_create_bridge_name}"
+      fi
+    else
+      if [ "$#" -ne 0 ]; then
+        _elog "Failed to create isolated network using %s -> %s (%s)" "${CONTAINER_CMD}" "${_create_bridge_name}" "$*"
+      else
+        _elog "Failed to create isolated network using %s -> %s" "${CONTAINER_CMD}" "${_create_bridge_name}"
+      fi
+
+      unset _create_bridge_name
+      return 1
+    fi
+  elif _is_macos_container; then
+    # MacOS has no driver configuration or isolation or anything really.
+    # Also no IPv6 specifics
+    if "${CONTAINER_CMD}" network create "$@" "${_create_bridge_name}" >/dev/null; then
+      if [ "$#" -ne 0 ]; then
+        _log "Created IPv4 network with options: %s (%s)" "${_create_bridge_name}" "$*"
+      else
+        _log "Created IPv4 network with options: %s" "${_create_bridge_name}"
+      fi
+    else
+      if [ "$#" -ne 0 ]; then
+        _elog "Failed to create IPv4 network using %s -> %s (%s)" "${CONTAINER_CMD}" "${_create_bridge_name}" "$*"
+      else
+        _elog "Failed to create IPv4 network using %s -> %s" "${CONTAINER_CMD}" "${_create_bridge_name}"
+      fi
+
+      unset _create_bridge_name
+      return 1
+    fi
+  else
+    if [ "${CONTAINER_NETWORK_IP6}" -ne 0 ]; then
+      set -- "$@" --ipv6
+    fi
+
+    # Docker must make sure the network doesn't already exist
+    if "${CONTAINER_CMD}" network create --driver bridge "$@" -- "${_create_bridge_name}" >/dev/null; then
+      if [ "$#" -ne 0 ]; then
+        _log "Created isolated network with options: %s (%s)" "${_create_bridge_name}" "$*"
+      else
+        _log "Created isolated network with options: %s" "${_create_bridge_name}"
+      fi
+    else
+      _elog "Failed to create isolated network using %s -> %s" "${CONTAINER_CMD}" "${_create_bridge_name}"
+
+      unset _create_bridge_name
+      return 1
+    fi
+  fi
+
+  unset _create_bridge_name
+  return 0
+}
+
+_load_containers() {
+  if [ -z "${CONTAINER_CMD}" ]; then
+    # Use podman, don't use docker
+    if _has_function podman; then
+      CONTAINER_CMD="podman"
+    elif _has_function docker; then
+      CONTAINER_CMD="docker"
+    else
+      if _is_macos; then
+        if _has_function container; then
+          CONTAINER_CMD="container"
+        fi
+      fi
+    fi
+  fi
+
+  readonly CONTAINER_CMD
+
+  _supported=0
+  if [ -n "${CONTAINER_CMD}" ]; then
+    if _is_podman || _is_docker; then
+      _supported=1
+    else
+      if _is_macos; then
+        if _is_macos_container; then
+          _supported=1
+        fi
+      fi
+    fi
+  fi
+
+  if [ "${_supported}" -ne 1 ]; then
+    if _is_macos; then
+      _elog 'Requires either "podman" "docker", or "container" (MacOS specific) ("podman" preferred)'
+    else
+      _elog 'Requires either "podman" or "docker" ("podman" preferred)'
+    fi
+    unset _supported
+    return 1
+  fi
+
+  unset _supported
+}

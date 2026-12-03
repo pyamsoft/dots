@@ -1,8 +1,8 @@
 #!/bin/sh
 
 # Source our common library
-# shellcheck source=/opt/pyamsoft/lib/container-launch
-. "${PYAMSOFT_PATH}/lib/container-launch"
+# shellcheck source=/opt/pyamsoft/lib/container-util
+. "${PYAMSOFT_PATH}/lib/container-util"
 
 NAME="container-checkupd"
 
