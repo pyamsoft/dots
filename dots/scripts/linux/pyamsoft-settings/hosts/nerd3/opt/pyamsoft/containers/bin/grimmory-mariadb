@@ -3,4 +3,6 @@
 TAG="${TAG:-11.4.5}"
 export TAG
 
+# In the runconfig.env expose port 6060 TCP
+
 exec "${PYAMSOFT_PATH}/containers/bin/mariadb" "$@"

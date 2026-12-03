@@ -35,7 +35,7 @@ _prep_network() {
 }
 
 _prep_ports() {
-  # Setup a port that maps to 8080/tcp
+  # Setup a port that maps to 3306/tcp
   # via runconfig.env
   return 0
 }
