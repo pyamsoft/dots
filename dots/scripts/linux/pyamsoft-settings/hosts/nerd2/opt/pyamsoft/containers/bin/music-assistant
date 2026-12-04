@@ -8,7 +8,7 @@ set -f
 
 IMAGE="ghcr.io/music-assistant/server"
 NAME="${NAME:-music-assistant}"
-TAG="${TAG:-2.10.13}"
+TAG="${TAG:-2.10.15}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

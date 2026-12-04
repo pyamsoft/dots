@@ -8,7 +8,7 @@ set -f
 
 IMAGE="ghcr.io/esphome/esphome"
 NAME="${NAME:-esphome}"
-TAG="${TAG:-2026.11.0}"
+TAG="${TAG:-2026.11.2}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 

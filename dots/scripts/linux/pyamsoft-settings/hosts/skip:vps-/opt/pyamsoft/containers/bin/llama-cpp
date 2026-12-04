@@ -6,7 +6,7 @@
 
 IMAGE="ghcr.io/ggml-org/llama.cpp"
 NAME="${NAME:-llama-cpp}"
-TAG="${TAG:-server-vulkan-v1.1.0}"
+TAG="${TAG:-server-vulkan-v1.1.1}"
 
 _prep_network() {
   _network_isolate || return 1
