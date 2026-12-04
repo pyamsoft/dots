@@ -1,3 +1,4 @@
+aalib
 aardvark-dns
 abseil-cpp
 accountsservice
@@ -44,8 +45,10 @@ ca-certificates-utils
 cairo
 capstone
 catatonit
+cdparanoia
 cfitsio
 cifs-utils
+cjson
 clinfo
 composefs
 conmon
@@ -155,13 +158,17 @@ gsm
 gssdp
 gst-plugin-pipewire
 gst-plugins-bad-libs
+gst-plugins-base
 gst-plugins-base-libs
+gst-plugins-good
 gstreamer
 gtest
 gtk-update-icon-cache
+gtk-vnc
 gtk3
 gtk4
 gtk4-layer-shell
+gtksourceview4
 guile
 gumbo-parser
 gupnp
@@ -183,6 +190,7 @@ icu
 iio-sensor-proxy
 ijs
 imath
+imlib2
 iniparser
 intel-gmmlib
 iproute2
@@ -372,6 +380,7 @@ libadwaita
 libaec
 libaemu
 libaio
+libappindicator
 libarchive
 libasan
 libass
@@ -397,7 +406,9 @@ libbluray
 libbpf
 libbs2b
 libbsd
+libburn
 libbytesize
+libcaca
 libcacard
 libcanberra
 libcap
@@ -410,6 +421,8 @@ libcups
 libcupsfilters
 libdaemon
 libdatrie
+libdbusmenu-glib
+libdbusmenu-gtk3
 libde265
 libdecor
 libdeflate
@@ -417,6 +430,7 @@ libdisplay-info
 libdmtx
 libdovi
 libdrm
+libdv
 libdvdnav
 libdvdread
 libebur128
@@ -454,6 +468,8 @@ libimobiledevice-glue
 libinih
 libinput
 libisl
+libisoburn
+libisofs
 libjpeg-turbo
 libjxl
 libkexiv2
@@ -478,6 +494,7 @@ libmodplug
 libmpc
 libmtp
 libmysofa
+libnbd
 libndp
 libnet
 libnetfilter_conntrack
@@ -498,6 +515,7 @@ libnvme
 libobjc
 libogg
 libopenmpt
+libosinfo
 libp11
 libp11-kit
 libpaper
@@ -522,11 +540,13 @@ libquadmath
 libraqm
 libraw
 libraw1394
+librist
 librsvg
 libsamplerate
 libsasl
 libseccomp
 libsecret
+libshout
 libslirp
 libsm
 libsndfile
@@ -567,6 +587,9 @@ libvdpau
 libvdpau-va-gl
 libverto
 libvips
+libvirt
+libvirt-glib
+libvirt-python
 libvorbis
 libvpl
 libvpx
@@ -645,6 +668,7 @@ lz4
 lzo
 m4
 make
+mbedtls3
 md4c
 mdadm
 media-player-info
@@ -691,6 +715,7 @@ openssl-3
 openxr
 opus
 orc
+osinfo-db
 ostree
 p11-kit
 pacman-mirrorlist
@@ -725,6 +750,7 @@ perl-xml-libxml
 perl-xml-namespacesupport
 perl-xml-sax
 perl-xml-sax-base
+phodav
 pinentry
 pipewire
 pipewire-alsa
@@ -913,6 +939,7 @@ spandsp
 speex
 speexdsp
 spice
+spice-gtk
 spice-protocol
 spirv-tools
 sqlite
@@ -953,6 +980,7 @@ ttf-dejavu
 ttf-hack
 ttf-nerd-fonts-symbols-common
 ttf-nerd-fonts-symbols-mono
+twolame
 tzdata
 udisks2
 unibilium
@@ -968,6 +996,7 @@ vapoursynth
 vde2
 vid.stab
 virglrenderer
+virt-install
 virtiofsd
 vmaf
 volume_key
@@ -977,6 +1006,7 @@ vulkan-icd-loader
 vulkan-mesa-implicit-layers
 vulkan-mesa-layers
 vulkan-tools
+wavpack
 wayland
 webrtc-audio-processing-1
 which
