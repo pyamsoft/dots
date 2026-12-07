@@ -10,13 +10,18 @@ return {
   -- Formatting
   { import = "astrocommunity.editing-support.conform-nvim" },
   -- Languages
+
+  -- Configuration Files
   { import = "astrocommunity.pack.bash" },
   { import = "astrocommunity.pack.docker" },
-  { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.pack.lua" },
+  { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.pack.mdx" },
   { import = "astrocommunity.pack.toml" },
   { import = "astrocommunity.pack.xml" },
   { import = "astrocommunity.pack.yaml" },
+
+  -- Programming for projects
+  { import = "astrocommunity.pack.typescript" },
   { import = "astrocommunity.pack.kotlin" },
 }

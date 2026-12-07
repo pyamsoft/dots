@@ -31,4 +31,12 @@ return {
     "stevearc/conform.nvim",
     opts = { formatters_by_ft = { kotlin = { "ktfmt" } } },
   },
+
+  -- Plus for reading Java source code
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = function(_, opts)
+      opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "java" })
+    end,
+  },
 }
