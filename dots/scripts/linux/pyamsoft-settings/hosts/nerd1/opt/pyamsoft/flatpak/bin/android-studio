@@ -58,7 +58,7 @@ main() {
   if [ "${_enter_existing}" -eq 1 ]; then
     flatpak-enter "${_pak}" \
       env \
-      PYAMSOFT_USE_FOOJAY=1 \
+      PYAMSOFT_DEVELOPMENT_IDE=1 \
       ANDROID_EMULATOR_USE_SYSTEM_LIBS=1 \
       /bin/bash -i -l \
       "$@"
@@ -70,7 +70,7 @@ main() {
       --filesystem="${dev_root}/project/pyamsoft/android/app" \
       --filesystem="${dev_root}/project/pyamsoft/android/libraries" \
       --filesystem="${android_root}" \
-      --env="PYAMSOFT_USE_FOOJAY=1" \
+      --env="PYAMSOFT_DEVELOPMENT_IDE=1" \
       --env="ANDROID_EMULATOR_USE_SYSTEM_LIBS=1" \
       --socket=wayland \
       ${_args} \
