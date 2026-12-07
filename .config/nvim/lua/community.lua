@@ -7,6 +7,8 @@ return {
   "AstroNvim/astrocommunity",
   -- Colors
   { import = "astrocommunity.colorscheme.catppuccin" },
+  -- Formatting
+  { import = "astrocommunity.editing-support.conform-nvim" },
   -- Languages
   { import = "astrocommunity.pack.bash" },
   { import = "astrocommunity.pack.docker" },
@@ -16,4 +18,5 @@ return {
   { import = "astrocommunity.pack.toml" },
   { import = "astrocommunity.pack.xml" },
   { import = "astrocommunity.pack.yaml" },
+  { import = "astrocommunity.pack.kotlin" },
 }
