@@ -34,7 +34,7 @@ Defaults env_keep += "PYAMSOFT_*"
 
 # Preserve editor environment variables
 # Preserve editor environment variables
-Defaults!/usr/bin/visudo env_keep += "SUDO_EDITOR EDITOR DIFFPROG"
+Defaults env_keep += "SUDO_EDITOR EDITOR DIFFPROG"
 
 # Preserve editor environment variables for systemctl
 Defaults!/usr/bin/systemctl env_keep += "SUDO_EDITOR EDITOR SYSTEMD_EDITOR"
