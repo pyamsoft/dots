@@ -29,10 +29,6 @@ options libahci.ignore_sss=1
 options preempt=full rcu_nocbs=all threadirqs
 options rcutree.enable_rcu_lazy=1
 
-# zswap tuning
-# https://linuxblog.io/zswap-better-than-zram
-options zswap.enabled=1 zswap.compressor=lzo zswap.max_pool_percent=25
-
 # Enable Lockdown mode
 # Either "integrity" for safer operation with Secure Boot
 # Or "confidentiality" for "integrity" plus further restrictions
