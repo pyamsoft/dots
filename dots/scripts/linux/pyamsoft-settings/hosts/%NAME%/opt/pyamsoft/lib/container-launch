@@ -32,6 +32,8 @@ CONTAINER_DAEMON="${CONTAINER_DAEMON:-0}"
 CONTAINER_DEBUG="${CONTAINER_DEBUG:-0}"
 # Use our own machine is the DNS resolver
 CONTAINER_DNS_RESOLVER="${CONTAINER_DNS_RESOLVER:-1}"
+# Lock memory and swap to the same amount
+CONTAINER_DISABLE_SWAP="${CONTAINER_DISABLE_SWAP:-0}"
 
 # Will be evaluated once main() is ran
 CONTAINER_RUNTIME_DIR=""
@@ -499,6 +501,11 @@ _prep_memory() {
 
     if [ -n "${_allow_ram_mb}" ] && [ "${_allow_ram_mb}" -gt 0 ]; then
       _add_memory --memory "${_allow_ram_mb}M"
+
+      # Pin swap and memory to the same number to effectively allow 0 swap
+      if [ -n "${CONTAINER_DISABLE_SWAP}" ] && [ "${CONTAINER_DISABLE_SWAP}" -eq 1 ]; then
+        _add_memory --memory-swap "${_allow_ram_mb}M"
+      fi
     else
       _elog 'Unable to read total RAM from /proc/meminfo. No memory limits.'
     fi

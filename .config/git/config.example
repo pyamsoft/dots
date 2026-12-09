@@ -28,7 +28,6 @@
 [pull]
 	rebase = true
 [diff]
-	external = difft --display side-by-side-show-both --context 7
 	noprefix = true
 	algorithm = patience
 [pager]
