@@ -1,0 +1,14 @@
+#!/bin/sh
+
+main() {
+  _top="${1:-20}"
+
+  ps -eo rss=,args= | awk '{ n=$2; sub(".*/", "", n); a[n] += $1 } END { for (p in a) printf "%8.1f MB  %s\n", a[p]/1024, p }' | sort -rn | head -n "${_top}"
+  _rc="$?"
+
+  unset _top
+  return "${_rc}"
+}
+
+main "$@"
+exit "$?"
