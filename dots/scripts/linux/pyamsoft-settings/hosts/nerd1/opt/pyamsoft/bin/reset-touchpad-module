@@ -1,0 +1,46 @@
+#!/bin/sh
+
+# Sometimes when resuming the FW 13 Pro laptop, the touchpad
+# just does not respond to moving.
+#
+# Unload and reload the touchpad modules and it seems to work
+
+main() {
+  sudo modprobe -r hid_multitouch || {
+    printf -- 'Failed to unload hid_multitouch\n'
+    return 1
+  }
+
+  sleep 1
+
+  sudo modprobe -r i2c_hid_acpi || {
+    printf -- 'Failed to unload i2c_hid_acpi\n'
+    return 2
+  }
+
+  sleep 1
+
+  sudo modprobe -r i2c_hid_acpi || {
+    printf -- 'Failed to unload i2c_hid_acpi\n'
+    return 2
+  }
+
+  sleep 1
+
+  sudo modprobe i2c_hid_acpi || {
+    printf -- 'Failed to load i2c_hid_acpi\n'
+    return 2
+  }
+
+  sleep 1
+
+  sudo modprobe hid_multitouch || {
+    printf -- 'Failed to load hid_multitouch\n'
+    return 1
+  }
+
+  return 0
+}
+
+main "$@"
+exit "$?"
