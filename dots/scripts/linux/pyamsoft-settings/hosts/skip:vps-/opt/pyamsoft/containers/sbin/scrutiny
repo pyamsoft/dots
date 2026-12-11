@@ -6,7 +6,7 @@
 
 IMAGE="ghcr.io/starosdev/scrutiny"
 NAME="${NAME:-scrutiny}"
-TAG="${TAG:-1.80.2-omnibus}"
+TAG="${TAG:-1.80.6-omnibus}"
 
 CONTAINER_ENTRYPOINT="/entrypoints/init"
 

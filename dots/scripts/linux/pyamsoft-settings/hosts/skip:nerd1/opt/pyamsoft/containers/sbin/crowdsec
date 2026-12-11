@@ -7,7 +7,7 @@
 # -debian images support journalctl
 IMAGE="docker.io/crowdsecurity/crowdsec"
 NAME="${NAME:-crowdsec}"
-TAG="${TAG:-v1.8.2-debian}"
+TAG="${TAG:-v1.8.3-debian}"
 
 ##
 # lapi - Crowdsec LAPI central instance

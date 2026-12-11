@@ -6,7 +6,7 @@
 
 IMAGE="ghcr.io/jauderho/yt-dlp"
 NAME="${NAME:-yt-dlp}"
-TAG="${TAG:-2026.11.23}"
+TAG="${TAG:-2026.12.06}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 CONTAINER_UNIQUE_NAME=1
