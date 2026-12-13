@@ -157,13 +157,6 @@ _create_bridge_network() {
   # Rest are options directly
   shift
 
-  ## There must be a better way to do this :)
-  #
-  # But until there is not we can yolo create by first deleting an existing network :)
-  # silence any potential issues because we don't "really" care about this
-  # we care about failure to create afterwards
-  "${CONTAINER_CMD}" network rm --force "${_create_bridge_name}" >/dev/null 2>&1
-
   # Create our own network
   if _is_podman; then
     # We always want strict isolation
