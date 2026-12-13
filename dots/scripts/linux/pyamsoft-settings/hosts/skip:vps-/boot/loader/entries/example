@@ -75,3 +75,9 @@ options page_alloc.shuffle=1
 
 # Turn off /sys/kernel/debug
 options debugfs=off
+
+# zswap tuning
+#
+# zstd can compress at ~2.5:1 ish, so 40% of 64G of ram
+# is about 26G, which taken at a 2.5:1 rate compresses the full 64GB of ram
+options zswap.max_pool_percent=40
