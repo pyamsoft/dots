@@ -5,6 +5,11 @@ if [ -n "${container}" ]; then
   return 0
 fi
 
+# Skip inside of a flatpak
+if [ -e "/.flatpak-info" ]; then
+  return 0
+fi
+
 # And now mark the SSH directory per user
 _ssh_home="${PYAMSOFT_RUNTIME_DIR}/ssh"
 

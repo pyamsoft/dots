@@ -10,6 +10,11 @@ if [ -n "${container}" ]; then
   return 0
 fi
 
+# Skip inside of a flatpak
+if [ -e "/.flatpak-info" ]; then
+  return 0
+fi
+
 # Systemd has set us a runtime dir
 if [ -n "${XDG_RUNTIME_DIR}" ]; then
   # Pick the GCR first, and then the old keyring
