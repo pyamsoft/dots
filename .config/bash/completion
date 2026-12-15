@@ -9,6 +9,12 @@ if [ -z "${_os}" ]; then
   _os="$(uname)"
 fi
 
+# Source our shell utils
+if [ -e "${_cfg}"/bash/util ]; then
+  # shellcheck source=~/.config/bash/util
+  . "${_cfg}/bash/util"
+fi
+
 # bash-completion package looks at this file and completions/ (no .d)
 #
 # We then place our own into completions.d (tracked) and completions.local.d (untracked)
@@ -76,6 +82,10 @@ unset _all_bcomp
 IFS="${_old_ifs}"
 
 unset _self_directory
+
+if declare -f teardown_bash_utils >/dev/null 2>&1; then
+  teardown_bash_utils
+fi
 
 return 0
 

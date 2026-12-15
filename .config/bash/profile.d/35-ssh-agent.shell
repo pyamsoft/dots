@@ -1,12 +1,12 @@
 # shellcheck shell=bash
 
 # If we are in a container, skip
-if [ -n "${container}" ]; then
+if in_container; then
   return 0
 fi
 
 # Skip inside of a flatpak
-if [ -e "/.flatpak-info" ]; then
+if in_flatpak; then
   return 0
 fi
 

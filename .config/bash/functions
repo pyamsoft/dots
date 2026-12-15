@@ -20,6 +20,12 @@ fi
 _cfg="$1"
 _os="$2"
 
+# Source our shell utils
+if [ -e "${_cfg}"/bash/util ]; then
+  # shellcheck source=~/.config/bash/util
+  . "${_cfg}/bash/util"
+fi
+
 _all_func=""
 for _func in "${HOME}"/.bash_functions.d/* "${_cfg}"/bash/functions.d/* "${_cfg}"/bash/functions.local.d/*; do
   # Skip .<dotfiles> files
@@ -82,6 +88,10 @@ done
 unset _func
 unset _all_func
 IFS="${_old_ifs}"
+
+if declare -f teardown_bash_utils >/dev/null 2>&1; then
+  teardown_bash_utils
+fi
 
 return 0
 

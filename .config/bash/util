@@ -1,0 +1,83 @@
+# shellcheck shell=bash
+
+if ! declare -f remove_path >/dev/null 2>&1; then
+  # Remove every occurrence of "$1" from $PATH.
+  # This function API is accessible to scripts in profile.d
+  remove_path() {
+    # Add "edges" to the path
+    PATH=":${PATH}:"
+
+    while true; do
+      # If PATH includes our path item previously, remove it
+      case "${PATH}" in
+      *:"$1":*)
+        PATH="${PATH%%:"$1":*}:${PATH#*:"$1":}"
+        ;;
+      *)
+        break
+        ;;
+      esac
+    done
+
+    # Re-fix the path
+    PATH="${PATH#:}"
+    PATH="${PATH%:}"
+  }
+fi
+
+if ! declare -f append_path >/dev/null 2>&1; then
+  # Append "$1" to $PATH, moving it to the end if already present.
+  # This function API is accessible to scripts in profile.d
+  # shellcheck disable=SC2329
+  append_path() {
+    remove_path "$1"
+    PATH="${PATH:+${PATH}:}$1"
+  }
+fi
+
+if ! declare -f prepend_path >/dev/null 2>&1; then
+  # Prepend "$1" to $PATH, moving it to the front if already present.
+  # This function API is accessible to scripts in profile.d
+  # shellcheck disable=SC2329
+  prepend_path() {
+    remove_path "$1"
+    PATH="$1${PATH:+:${PATH}}"
+  }
+fi
+
+if ! declare -f append_path >/dev/null 2>&1; then
+  # Append "$1" to $PATH, moving it to the end if already present.
+  # This function API is accessible to scripts in profile.d
+  # shellcheck disable=SC2329
+  append_path() {
+    remove_path "$1"
+    PATH="${PATH:+${PATH}:}$1"
+  }
+fi
+
+if ! declare -f teardown_bash_utils >/dev/null 2>&1; then
+  teardown_bash_utils() {
+    unset -f append_path
+    unset -f prepend_path
+    unset -f remove_path
+
+    # Teardown ourselves
+    unset -f teardown_bash_utils
+  }
+fi
+
+if ! declare -f in_flatpak >/dev/null 2>&1; then
+  in_flatpak() {
+    [ -e "/.flatpak-info" ]
+    return "$?"
+  }
+fi
+
+if ! declare -f in_container >/dev/null 2>&1; then
+  in_container() {
+    [ -n "${container}" ]
+    return "$?"
+  }
+fi
+
+# vim: set filetype=sh :

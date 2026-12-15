@@ -20,44 +20,11 @@ fi
 _cfg="$1"
 _os="$2"
 
-# Remove every occurrence of "$1" from $PATH.
-# This function API is accessible to scripts in profile.d
-remove_path() {
-  # Add "edges" to the path
-  PATH=":${PATH}:"
-
-  while true; do
-    # If PATH includes our path item previously, remove it
-    case "${PATH}" in
-    *:"$1":*)
-      PATH="${PATH%%:"$1":*}:${PATH#*:"$1":}"
-      ;;
-    *)
-      break
-      ;;
-    esac
-  done
-
-  # Re-fix the path
-  PATH="${PATH#:}"
-  PATH="${PATH%:}"
-}
-
-# Append "$1" to $PATH, moving it to the end if already present.
-# This function API is accessible to scripts in profile.d
-# shellcheck disable=SC2329
-append_path() {
-  remove_path "$1"
-  PATH="${PATH:+${PATH}:}$1"
-}
-
-# Prepend "$1" to $PATH, moving it to the front if already present.
-# This function API is accessible to scripts in profile.d
-# shellcheck disable=SC2329
-prepend_path() {
-  remove_path "$1"
-  PATH="$1${PATH:+:${PATH}}"
-}
+# Source our shell utils
+if [ -e "${_cfg}"/bash/util ]; then
+  # shellcheck source=~/.config/bash/util
+  . "${_cfg}/bash/util"
+fi
 
 _all_profile=""
 for _profile in "${HOME}"/.bash_profile.d/* "${_cfg}"/bash/profile.d/* "${_cfg}"/bash/profile.local.d/*; do
@@ -121,10 +88,11 @@ done
 unset _profile
 unset _all_profile
 
-unset -f append_path
-unset -f prepend_path
-
 IFS="${_old_ifs}"
+
+if declare -f teardown_bash_utils >/dev/null 2>&1; then
+  teardown_bash_utils
+fi
 
 return 0
 

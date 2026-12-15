@@ -24,7 +24,7 @@ if command -v shopt >/dev/null; then
   _set_shopt extglob
   _set_shopt dotglob
 
-  unset _set_shopt
+  unset -f _set_shopt
 fi
 
 return 0

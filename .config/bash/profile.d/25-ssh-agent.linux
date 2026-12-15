@@ -1,17 +1,17 @@
 # shellcheck shell=bash
 
-# SSH socket defined, do nothing
-if [ -n "${SSH_AUTH_SOCK}" ]; then
-  return 0
-fi
-
 # If we are in a container, skip
-if [ -n "${container}" ]; then
+if in_container; then
   return 0
 fi
 
 # Skip inside of a flatpak
-if [ -e "/.flatpak-info" ]; then
+if in_flatpak; then
+  return 0
+fi
+
+# SSH socket defined, do nothing
+if [ -n "${SSH_AUTH_SOCK}" ]; then
   return 0
 fi
 
