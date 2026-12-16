@@ -4,10 +4,16 @@
 Specifies the configuration data
 for Intel Energy Optimizer (LPMD) daemon
 
-Specific for the Panther Lake X7 358H in the FW13 Pro
+Panther Lake Core Ultra X7 358H (Framework 13 Pro)
 
-I was attempting to run with the upstream F6_M204 but it was wrong for this CPU
-this is the fixed file, F6_M204_T25
+Based on upstream v0.1.1 data/intel_lpmd_config_F6_M204.xml
+Kept as _T25 so it takes precedence over the packaged F6_M204 file.
+
+Local changes from upstream are marked "local:":
+  - PerformanceDef/BalancedDef/PowersaverDef: -1 -> 0. Upstream's -1 makes
+    lpmd go OFF whenever power-profiles-daemon sets a profile, so none of the
+    states below would ever run.
+To re-sync: diff against the packaged F6_M204 and re-apply the local changes.
 -->
 
 <Configuration>
@@ -25,18 +31,26 @@ this is the fixed file, F6_M204_T25
 
 	<!--
 		Mode values
-		0: Cgroup v2
-		1: Cgroup v2 isolate
-		2: CPU idle injection
+		-1: No cpuset mechanism. State transitions still happen and
+		    every other setting is still applied, but nothing writes
+		    a cpuset: the cgroup cpuset controller is not enabled, no
+		    AllowedCPUs= is set on any systemd unit, and no LP mode CPU
+		    mask is applied - including masks derived from HFI.
+		    This is the default.
+		 0: Cgroup v2
+		 1: Cgroup v2 isolate
+		 2: CPU idle injection
 	-->
-	<Mode>0</Mode>
+	<Mode>-1</Mode>
 
 	<!--
 		Default behavior when Performance power setting is used
 		-1: force off. (Never enter Low Power Mode)
 		 1: force on. (Always stay in Low Power Mode)
 		 0: auto. (opportunistic Low Power Mode enter/exit)
+		 2: Process-CPU affinity based Low Power Mode enter/exit
 	-->
+	<!-- local: upstream -1 -->
 	<PerformanceDef>0</PerformanceDef>
 
 	<!--
@@ -44,7 +58,9 @@ this is the fixed file, F6_M204_T25
 		-1: force off. (Never enter Low Power Mode)
 		 1: force on. (Always stay in Low Power Mode)
 		 0: auto. (opportunistic Low Power Mode enter/exit)
+		 2: Process-CPU affinity based Low Power Mode enter/exit
 	-->
+	<!-- local: upstream -1 -->
 	<BalancedDef>0</BalancedDef>
 
 	<!--
@@ -52,7 +68,9 @@ this is the fixed file, F6_M204_T25
 		-1: force off. (Never enter Low Power Mode)
 		 1: force on. (Always stay in Low Power Mode)
 		 0: auto. (opportunistic Low Power Mode enter/exit)
+		 2: Process-CPU affinity based Low Power Mode enter/exit
 	-->
+	<!-- local: upstream -1 -->
 	<PowersaverDef>0</PowersaverDef>
 
 	<!--
@@ -79,7 +97,9 @@ this is the fixed file, F6_M204_T25
 	<!--
 		Use WLT hint Mask
 		0 : Non
-		* : Value to AND with with the hardware hint
+		* : Value to AND with the hardware hint for ordinary WLT matching.
+		With 15, bit 4 is masked from WLTType/WLTTypeMask matching, while
+		WLTLongTermClass can inspect raw bit 4 independently.
 	-->
 	<WLTHintMask>15</WLTHintMask>
 
@@ -133,7 +153,21 @@ this is the fixed file, F6_M204_T25
 		0: disable ITMT upon LP-mode enter and re-enable ITMT upon LP-mode exit
 		1: do not touch ITMT setting during LP-mode enter/exit
 	-->
-	<IgnoreITMT>1</IgnoreITMT>
+	<IgnoreITMT>0</IgnoreITMT>
+
+	<!--
+		Intel Pstate Mode
+		0: active
+		1: passive
+	-->
+	<IntelPstateMode>0</IntelPstateMode>
+
+	<!--
+		Use pre configured process-CPU affinity settings to determine LP mode enter/exit
+		0: disable UseProcessCPUSet upon LP-mode enter and re-enable UseProcessCPUSet upon LP-mode exit
+		1: do not touch UseProcessCPUSet setting during LP-mode enter/exit
+	-->
+	<UseProcessCPUSet>0</UseProcessCPUSet>
 
 	<!--
 		Slider default configuration for AC and DC
@@ -147,157 +181,271 @@ this is the fixed file, F6_M204_T25
 		<CPUFamily> 6 </CPUFamily>
 		<CPUModel> 204 </CPUModel>
 		<CPUConfig> * </CPUConfig>
+
+		<!--
+		  Optional per-CPU-model override of process_cpuset.xml's
+		  <ClassDefaults>. Inside each class, "Cores" accepts the same
+		  token list as ActiveCores ("ActivePcores" / "ActiveEcores" /
+		  "ActiveLcores", comma- or whitespace-separated).
+
+		  Supported class nodes in this overlay:
+		    Realtime, UserInteractive, UserInitiated, Unclassified,
+		    Utility, Background, GameProfileCPU, GameProfileGPU,
+		    GameProfileMixed, CustomProfile0, CustomProfile1,
+		    CustomProfile2
+
+		  Optional per-class keys are also supported:
+		    UClampMin / UClampMax (aliases: uclamp_min / uclamp_max)
+
+		  Optional per-class tuning tags are also supported:
+		    MinPerfPctAC / MinPerfPctDC
+		      (aliases: min_perf_pct_ac / min_perf_pct_dc)
+		    MaxPerfPctAC / MaxPerfPctDC (aliases: MaxPerfAC / MaxPerfDC)
+		      (aliases: max_perf_pct_ac / max_perf_pct_dc)
+		    BalanceSliderAC / BalanceSliderDC
+		      (aliases: SliderBalanceAC / SliderBalanceDC,
+		       SliderBalnceAC / SliderBalnceDC)
+		    SliderOffsetAC / SliderOffsetDC
+
+		  Tags omitted in a class are left unchanged (no fallback forced).
+		  Classes not listed here keep values from process_cpuset.xml
+		  (or its built-in fallback).
+		-->
+		<ClassDefaults>
+			<Realtime>
+				<Cores>ActivePcores, ActiveEcores, ActiveLcores</Cores>
+			</Realtime>
+			<!--
+			  The desktop session and the user's own programs get every
+			  core. Kept off the P-cores, the always-running session
+			  (compositor, Xwayland, a game client) made a busy machine
+			  share its CPUs worse: a foreground encode next to a build
+			  ran about 5% slower than with intel_lpmd off, and a focused
+			  app could never reach a P-core at all.
+			-->
+			<UserInteractive>
+				<Cores>ActivePcores, ActiveEcores, ActiveLcores</Cores>
+			</UserInteractive>
+			<UserInitiated>
+				<Cores>ActivePcores, ActiveEcores, ActiveLcores</Cores>
+			</UserInitiated>
+			<Background>
+				<Cores>ActiveLcores</Cores>
+			</Background>
+			<Unclassified>
+				<Cores>ActivePcores, ActiveEcores, ActiveLcores</Cores>
+			</Unclassified>
+			<GameProfileGPU>
+				<OverrideGlobalCPUSettings>1</OverrideGlobalCPUSettings>
+				<Cores>ActiveEcores, ActiveLcores</Cores>
+				<MinPerfPctAC>50</MinPerfPctAC>
+				<BalanceSliderAC>4</BalanceSliderAC>
+				<SliderOffsetAC>2</SliderOffsetAC>
+			</GameProfileGPU>
+			<GameProfileMixed>
+				<Cores>ActiveEcores, ActiveLcores</Cores>
+				<BalanceSliderAC>4</BalanceSliderAC>
+				<SliderOffsetAC>0</SliderOffsetAC>
+			</GameProfileMixed>
+		</ClassDefaults>
+
+		<!--
+		  choose_next_state() walks the states in the order they appear
+		  here and takes the first one that matches, so document order
+		  is what decides. ID is only ever printed in log messages, so
+		  it is numbered to follow that order: most specific first, the
+		  two catch alls last. Keep the two in step when adding a state,
+		  otherwise a log line reads as if the states were tried in a
+		  different order than they were.
+		-->
 		<State>
 			<ID> 1 </ID>
-			<Name> UTIL_IDLE </Name>
+			<Name> UTIL_IDLE_GFX_BUSY </Name>
 			<WLTType> 1 </WLTType>
-			<EnterGFXLoadThres>20</EnterGFXLoadThres>
-			<ActiveCPUs>12-15</ActiveCPUs>
+			<!--
+			  GFX load is the share of time the GT is out of RC6. An idle
+			  compositor UI keeps it awake 30-40% of the time, so a 20%
+			  threshold put an idle desktop under the 50% min_perf_pct
+			  floor below. GPU-bound games keep it near 100%.
+			-->
+			<EnterGFXLoadThres>100</EnterGFXLoadThres>
+			<ExitGFXLoadThres>60</ExitGFXLoadThres>
+			<ExitGFXLoadHysteresis>5</ExitGFXLoadHysteresis>
+			<IRQMigrate> -1 </IRQMigrate>
+
+			<MinPerfPctAC>50</MinPerfPctAC>
+			<MinPerfPctDC>0</MinPerfPctDC>
+
+			<ActiveEcores>*</ActiveEcores>
+			<ActiveLcores>*</ActiveLcores>
+
+			<BalanceSliderAC>3</BalanceSliderAC>
+			<BalanceSliderDC>3</BalanceSliderDC>
+			<SliderOffsetAC>0</SliderOffsetAC>
+			<SliderOffsetDC>3</SliderOffsetDC>
+
+			<MinPollInterval> 1000 </MinPollInterval>
+			<PollIntervalIncrement> 500 </PollIntervalIncrement>
+			<MaxPollInterval> 2000 </MaxPollInterval>
+		</State>
+
+		<!--
+		  GPU pegged while the CPUs stay quiet: WLT types 2 and 3, system
+		  load up to 30% and GFX load of at least 95%. EnterGFXLoadThres
+		  has to be present for ExitGFXLoadThres to be evaluated at all,
+		  hence the 100% ceiling. The GFX hysteresis holds the state down
+		  to 90% once entered, so a GPU load jittering around 95% does
+		  not flip back and forth with ID 4 on every poll.
+
+		  Placed before ID 4, which also matches a 95% GFX load, so this
+		  state gets first refusal while the system load is low.
+		-->
+		<State>
+			<ID> 2 </ID>
+			<Name> UTIL_NON_IDLE_LOW_SYS </Name>
+			<WLTTypeMask> 12 </WLTTypeMask>
+			<EntrySystemLoadThres>30</EntrySystemLoadThres>
+			<ExitSystemLoadHysteresis>5</ExitSystemLoadHysteresis>
+			<EnterGFXLoadThres>100</EnterGFXLoadThres>
+			<ExitGFXLoadThres>95</ExitGFXLoadThres>
+			<ExitGFXLoadHysteresis>5</ExitGFXLoadHysteresis>
+
+			<ActiveEcores>*</ActiveEcores>
+			<ActiveLcores>*</ActiveLcores>
+
+			<MinPerfPctAC>50</MinPerfPctAC>
+			<MinPerfPctDC>0</MinPerfPctDC>
+
+			<IRQMigrate> -1 </IRQMigrate>
+			<BalanceSliderAC>4</BalanceSliderAC>
+			<BalanceSliderDC>4</BalanceSliderDC>
+			<SliderOffsetAC>2</SliderOffsetAC>
+			<SliderOffsetDC>2</SliderOffsetDC>
+
+			<MinPollInterval> 1000 </MinPollInterval>
+			<PollIntervalIncrement> 500 </PollIntervalIncrement>
+			<MaxPollInterval> 2000 </MaxPollInterval>
+		</State>
+
+		<!--
+		  Non idle with the GPU doing some work but not saturated: WLT
+		  types 2 and 3, GFX load between 20% and 50%. Here the CPU is
+		  held back a little to leave the GPU room: BalanceSlider 3
+		  with SliderOffset 2 lets the hardware drift up to 5, and a
+		  higher slider means less CPU performance.
+
+		  The 20% lower bound hands everything below it to ID 6, which
+		  is the CPU bound case: the GPU is idle, so there is nothing
+		  to leave room for. ID 6 pins the slider at 1 with no offset
+		  and gives every core type, which is what a build or a
+		  compile wants. The GFX hysteresis holds this state down to
+		  15% once entered, so a load hovering on 20% does not flip
+		  between the two on every poll.
+		-->
+		<State>
+			<ID> 3 </ID>
+			<Name> UTIL_NON_IDLE_LT_GFX </Name>
+			<WLTTypeMask> 12 </WLTTypeMask>
+			<EnterGFXLoadThres>50</EnterGFXLoadThres>
+			<ExitGFXLoadThres>20</ExitGFXLoadThres>
+			<ExitGFXLoadHysteresis>5</ExitGFXLoadHysteresis>
+
+			<ActiveEcores>*</ActiveEcores>
+			<ActiveLcores>*</ActiveLcores>
+
+			<MinPerfPctAC>0</MinPerfPctAC>
+			<MinPerfPctDC>0</MinPerfPctDC>
+
 			<IRQMigrate> -1 </IRQMigrate>
 			<BalanceSliderAC>3</BalanceSliderAC>
 			<BalanceSliderDC>3</BalanceSliderDC>
-			<SliderOffsetAC>3</SliderOffsetAC>
+			<SliderOffsetAC>2</SliderOffsetAC>
 			<SliderOffsetDC>3</SliderOffsetDC>
+
+			<MinPollInterval> 1000 </MinPollInterval>
+			<PollIntervalIncrement> 500 </PollIntervalIncrement>
+			<MaxPollInterval> 2000 </MaxPollInterval>
+		</State>
+
+		<State>
+			<ID> 4 </ID>
+			<Name> UTIL_BUSY_GFX_BUSY </Name>
+			<WLTTypeMask> 12 </WLTTypeMask>
+			<EnterGFXLoadThres>100</EnterGFXLoadThres>
+			<ExitGFXLoadThres>50</ExitGFXLoadThres>
+			<ExitGFXLoadHysteresis>5</ExitGFXLoadHysteresis>
+
+			<IRQMigrate> -1 </IRQMigrate>
+
+			<MinPerfPctAC>0</MinPerfPctAC>
+			<MinPerfPctDC>0</MinPerfPctDC>
+
+			<ActiveEcores>*</ActiveEcores>
+			<ActiveLcores>*</ActiveLcores>
+
+			<BalanceSliderAC>4</BalanceSliderAC>
+			<BalanceSliderDC>4</BalanceSliderDC>
+			<SliderOffsetAC>2</SliderOffsetAC>
+			<SliderOffsetDC>2</SliderOffsetDC>
+
+			<MinPollInterval> 1000 </MinPollInterval>
+			<PollIntervalIncrement> 500 </PollIntervalIncrement>
+			<MaxPollInterval> 2000 </MaxPollInterval>
+		</State>
+
+		<!--
+		  Idle on the LP-E cores. DC 1/1 instead of 3/3: on a Core Ultra
+		  X7 358H (balanced, battery) deep idle and light load (WLT 1)
+		  drew the same power at 3/3, 2/2 and 1/1, while ~0.5 s bursts
+		  that end before WLT leaves idle ran 12% faster at 1/1.
+		-->
+		<State>
+			<ID> 5 </ID>
+			<Name> UTIL_IDLE </Name>
+			<WLTType> 1 </WLTType>
+			<ActiveLcores>*</ActiveLcores>
+
+			<MinPerfPctAC>0</MinPerfPctAC>
+			<MinPerfPctDC>0</MinPerfPctDC>
+
+			<IRQMigrate> -1 </IRQMigrate>
+			<BalanceSliderAC>3</BalanceSliderAC>
+			<BalanceSliderDC>1</BalanceSliderDC>
+			<SliderOffsetAC>3</SliderOffsetAC>
+			<SliderOffsetDC>1</SliderOffsetDC>
+
 			<MinPollInterval> 2000 </MinPollInterval>
 			<PollIntervalIncrement> 500 </PollIntervalIncrement>
 			<MaxPollInterval> 4000 </MaxPollInterval>
 		</State>
-		<State>
-			<ID> 2 </ID>
-			<Name> UTIL_IDLE_GFX_BUSY </Name>
-			<WLTType> 1 </WLTType>
-			<ActiveCPUs>4-15</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>3</BalanceSliderAC>
-			<BalanceSliderDC>3</BalanceSliderDC>
-			<SliderOffsetAC>0</SliderOffsetAC>
-			<SliderOffsetDC>3</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
-		<State>
-			<ID> 3 </ID>
-			<Name> UTIL_NON_IDLE </Name>
-			<WLTType> 2 </WLTType>
-			<EnterGFXLoadThres>20</EnterGFXLoadThres>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>1</BalanceSliderAC>
-			<BalanceSliderDC>3</BalanceSliderDC>
-			<SliderOffsetAC>0</SliderOffsetAC>
-			<SliderOffsetDC>3</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
-		<State>
-			<ID> 4 </ID>
-			<Name> UTIL_NON_IDLE </Name>
-			<WLTType> 3 </WLTType>
-			<EnterGFXLoadThres>20</EnterGFXLoadThres>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>1</BalanceSliderAC>
-			<BalanceSliderDC>3</BalanceSliderDC>
-			<SliderOffsetAC>0</SliderOffsetAC>
-			<SliderOffsetDC>3</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
-		<State>
-			<ID> 5 </ID>
-			<Name> UTIL_NON_IDLE_LT_GFX </Name>
-			<WLTType> 2 </WLTType>
-			<EnterGFXLoadThres>50</EnterGFXLoadThres>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>3</BalanceSliderAC>
-			<BalanceSliderDC>3</BalanceSliderDC>
-			<SliderOffsetAC>2</SliderOffsetAC>
-			<SliderOffsetDC>3</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
+
+		<!--
+		  CPU bound with the GPU idle. DC uses slider 1/1 like AC uses 1/0:
+		  at DC 3/3 the unparked P-cores were held back on battery. On a
+		  Core Ultra X7 358H (balanced, battery) DC 1/1 made 1T/2T/4T
+		  bursts 12%/10%/7% faster than DC 3/3, for 15-30% more package
+		  energy per job.
+		-->
 		<State>
 			<ID> 6 </ID>
-			<Name> UTIL_NON_IDLE_LT_GFX </Name>
-			<WLTType> 3 </WLTType>
-			<EnterGFXLoadThres>50</EnterGFXLoadThres>
-			<ActiveCPUs>all</ActiveCPUs>
+			<Name> UTIL_NON_IDLE </Name>
+			<WLTTypeMask> 12 </WLTTypeMask>
+			<ActiveCPUs>*</ActiveCPUs>
+
+			<MinPerfPctAC>0</MinPerfPctAC>
+			<MinPerfPctDC>0</MinPerfPctDC>
+
 			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>3</BalanceSliderAC>
-			<BalanceSliderDC>3</BalanceSliderDC>
-			<SliderOffsetAC>2</SliderOffsetAC>
-			<SliderOffsetDC>3</SliderOffsetDC>
+			<BalanceSliderAC>1</BalanceSliderAC>
+			<BalanceSliderDC>1</BalanceSliderDC>
+			<SliderOffsetAC>0</SliderOffsetAC>
+			<SliderOffsetDC>1</SliderOffsetDC>
+
 			<MinPollInterval> 1000 </MinPollInterval>
 			<PollIntervalIncrement> 500 </PollIntervalIncrement>
 			<MaxPollInterval> 2000 </MaxPollInterval>
 		</State>
-		<State>
-			<ID> 7 </ID>
-			<Name> UTIL_BUSY_GFX_BUSY </Name>
-			<WLTType> 2 </WLTType>
-			<EnterGFXLoadThres>95</EnterGFXLoadThres>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>4</BalanceSliderAC>
-			<BalanceSliderDC>4</BalanceSliderDC>
-			<SliderOffsetAC>2</SliderOffsetAC>
-			<SliderOffsetDC>2</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
-		<State>
-			<ID> 8 </ID>
-			<Name> UTIL_BUSY_GFX_BUSY </Name>
-			<WLTType> 3 </WLTType>
-			<EnterGFXLoadThres>95</EnterGFXLoadThres>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>4</BalanceSliderAC>
-			<BalanceSliderDC>4</BalanceSliderDC>
-			<SliderOffsetAC>2</SliderOffsetAC>
-			<SliderOffsetDC>2</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
-		<State>
-			<ID> 9 </ID>
-			<Name> UTIL_NON_IDLE_LOW_SYS </Name>
-			<WLTType> 2 </WLTType>
-			<EntrySystemLoadThres>30</EntrySystemLoadThres>
-			<ExitSystemLoadhysteresis>500</ExitSystemLoadhysteresis>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>4</BalanceSliderAC>
-			<BalanceSliderDC>4</BalanceSliderDC>
-			<SliderOffsetAC>2</SliderOffsetAC>
-			<SliderOffsetDC>2</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
-		<State>
-			<ID> 10 </ID>
-			<Name> UTIL_NON_IDLE_LOW_SYS </Name>
-			<WLTType> 3 </WLTType>
-			<EntrySystemLoadThres>30</EntrySystemLoadThres>
-			<ExitSystemLoadhysteresis>500</ExitSystemLoadhysteresis>
-			<ActiveCPUs>all</ActiveCPUs>
-			<IRQMigrate> -1 </IRQMigrate>
-			<BalanceSliderAC>4</BalanceSliderAC>
-			<BalanceSliderDC>4</BalanceSliderDC>
-			<SliderOffsetAC>2</SliderOffsetAC>
-			<SliderOffsetDC>2</SliderOffsetDC>
-			<MinPollInterval> 1000 </MinPollInterval>
-			<PollIntervalIncrement> 500 </PollIntervalIncrement>
-			<MaxPollInterval> 2000 </MaxPollInterval>
-		</State>
+
 	</States>
 
 </Configuration>
