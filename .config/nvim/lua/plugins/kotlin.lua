@@ -3,6 +3,11 @@
 -- We replace parts of the pack:
 --   kotlin-language-server -> kotlin-lsp (official JetBrains server)
 --   ktlint                 -> ktfmt
+
+-- Only load programming language support in 'development IDE' environments
+local dev_ide = vim.env.PYAMSOFT_DEVELOPMENT_IDE == "1"
+if not dev_ide then return {} end
+
 local drop = { ["kotlin-language-server"] = true, ktlint = true }
 
 return {
