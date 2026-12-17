@@ -22,7 +22,7 @@ configuration {
    *
    * Otherwise everything shows up in the journal AS rofi and it's weird
    */
-  run-command: "systemd-run --user --quiet --collect --slice=app.slice -- {cmd}";
+  run-command: "systemd-run --user --quiet --collect --slice=app.slice --no-pager --ignore-failure -- {cmd}";
 }
 
 @theme "rounded-catppuccin-mocha"
