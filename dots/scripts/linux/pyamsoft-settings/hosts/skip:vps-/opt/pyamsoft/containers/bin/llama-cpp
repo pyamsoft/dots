@@ -6,7 +6,7 @@
 
 IMAGE="ghcr.io/ggml-org/llama.cpp"
 NAME="${NAME:-llama-cpp}"
-TAG="${TAG:-server-vulkan-v1.1.1}"
+TAG="${TAG:-server-vulkan-v1.2.0}"
 
 CONTAINER_DISABLE_SWAP=1
 

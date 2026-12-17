@@ -8,7 +8,7 @@ set -f
 
 IMAGE="ghcr.io/immich-app/immich-server"
 NAME="${NAME:-immich}"
-TAG="${TAG:-v3.4.2}"
+TAG="${TAG:-v3.4.3}"
 
 readonly _localtime="/etc/localtime"
 
