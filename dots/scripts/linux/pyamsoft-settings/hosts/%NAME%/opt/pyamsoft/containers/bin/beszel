@@ -110,7 +110,7 @@ _prep_env() {
 
 _prep_network() {
   if [ "${BESZEL_MODE}" = "hub" ]; then
-    _network_isolate "${BASENAME}" || return 1
+    _network_isolate || return 1
   else
     # Agent must run with host networking
     _add_network --network="host"
