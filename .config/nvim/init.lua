@@ -1,3 +1,9 @@
+-- On MacOS we don't have nice sandboxing environments, so we just always assume we are PYAMSOFT_DEVELOPMENT_IDE and load programming tools
+if vim.uv.os_uname().sysname == "Darwin" then vim.env.PYAMSOFT_DEVELOPMENT_IDE = "1" end
+
+-- Containers that ship only init.lua (no AstroNvim config) run plain nvim: skip lazy entirely
+if #vim.api.nvim_get_runtime_file("lua/lazy_setup.lua", false) == 0 then return end
+
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
@@ -22,9 +28,6 @@ if not pcall(require, "lazy") then
   vim.fn.getchar()
   vim.cmd.quit()
 end
-
--- On MacOS we don't have nice sandboxing environments, so we just always assume we are PYAMSOFT_DEVELOPMENT_IDE and load programming tools
-if vim.uv.os_uname().sysname == "Darwin" then vim.env.PYAMSOFT_DEVELOPMENT_IDE = "1" end
 
 require "lazy_setup"
 require "polish"
