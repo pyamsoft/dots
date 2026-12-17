@@ -16,6 +16,13 @@ configuration {
       directories-first: true;
       sorting-method:    "name";
   }
+
+  /**
+   * Launch apps via systemd-run instead of forking `rofi`
+   *
+   * Otherwise everything shows up in the journal AS rofi and it's weird
+   */
+  run-command: "systemd-run --user --quiet --collect --slice=app.slice -- {cmd}";
 }
 
 @theme "rounded-catppuccin-mocha"
