@@ -6,9 +6,9 @@
 
 set -f
 
-IMAGE="docker.io/dockurr/samba"
+IMAGE="ghcr.io/servercontainers/samba"
 NAME="${NAME:-samba}"
-TAG="${TAG:-4.23.10}"
+TAG="${TAG:-smbd-only-a3.25.1-s4.23.14-r0}"
 
 _prep_mounts() {
   # Share folders are optionally symlinks to another mass storage drive
@@ -17,22 +17,12 @@ _prep_mounts() {
 
   # Follow the link and mount the share folder ONLY if it is valid
   if [ -d "$(realpath "${_share}")" ]; then
-    _mount_bind "${_share}" "/storage" || return 1
+    _mount_bind "${_share}" "/shares/shares" || return 1
 
     # You must manage the directory chmod yourself on the host
     # _host_chmod "g+rwX" "${_media}" || return 1
   fi
   unset _share
-
-  # Custom samba config override
-  _override="${CONTAINER_RUNTIME_DIR}/${NAME}/smb.conf"
-  if [ -f "$(realpath "${_override}")" ]; then
-    _add_mounts --mount "type=bind,src=${_override},target=/etc/samba/smb.conf" || return 1
-
-    # Mark the smb.conf group access
-    _host_chmod "g+rwX" "${_override}" || return 1
-  fi
-  unset _override
 
   return 0
 }
@@ -48,8 +38,10 @@ _prep_caps() {
 }
 
 _prep_env() {
-  _add_env -e UID="$(id -u)"
-  _add_env -e GID="$(id -g)"
+  _add_env -e NETBIOS_DISABLE=1
+  _add_env -e AVAHI_DISABLE=1
+  _add_env -e WSDD2_DISABLE=1
+
   return 0
 }
 
