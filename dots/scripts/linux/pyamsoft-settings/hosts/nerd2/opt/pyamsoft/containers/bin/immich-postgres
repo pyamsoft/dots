@@ -18,7 +18,7 @@ set -f
 
 IMAGE="ghcr.io/immich-app/postgres"
 NAME="${NAME:-immich-postgres}"
-TAG="${TAG:-14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23}"
+TAG="${TAG:-19-vectorchord1.5.0-upgrade}"
 
 _prep_mounts() {
   # Updated location for postgres 18 (but we are on 14 so old location)

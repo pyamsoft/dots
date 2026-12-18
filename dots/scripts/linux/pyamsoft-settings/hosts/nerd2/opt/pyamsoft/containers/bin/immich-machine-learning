@@ -8,7 +8,7 @@ set -f
 
 IMAGE="ghcr.io/immich-app/immich-machine-learning"
 NAME="${NAME:-immich-machine-learning}"
-TAG="${TAG:-v3.4.3}"
+TAG="${TAG:-v4.0.0}"
 
 CONTAINER_REQUIRE_RUNCONF=0
 
