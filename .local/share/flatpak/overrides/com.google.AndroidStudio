@@ -6,3 +6,6 @@ sockets=!wayland;x11;
 
 [System Bus Policy]
 org.freedesktop.Avahi=talk
+
+[Environment]
+PULSE_LATENCY_MSEC=30
