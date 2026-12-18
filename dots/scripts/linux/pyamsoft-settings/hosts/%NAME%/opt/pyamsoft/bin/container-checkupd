@@ -174,7 +174,7 @@ _get_latest_tags() {
           grep -v '^v' | grep -E '[0-9]+\.[0-9]+\.[0-9]+'
           ;;
         */samba)
-          grep -E '[0-9]+\.[0-9]+\.[0-9]+'
+          grep -E '[0-9]+\.[0-9]+\.[0-9]+' | grep 'smbd-only'
           ;;
         *)
           cat
@@ -182,10 +182,10 @@ _get_latest_tags() {
         esac
       ;;
     esac | sort -r -V | head || {
-    _log 'Failed to list most recent tags for: %s' "${_container}"
-    unset _container
-    return 1
-  }
+      _log 'Failed to list most recent tags for: %s' "${_container}"
+      unset _container
+      return 1
+    }
 
   unset _container
   return 0
