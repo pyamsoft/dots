@@ -174,7 +174,7 @@ _prepare_gamescope() {
     # Use the 1! syntax to say "only expose card 1 as the single GPU on the system"
     __game_environment="${__game_environment} DRI_PRIME=1!"
   else
-    printf -- '[gametime] Running on iGPU (RDNA 780M)\n'
+    printf -- '[gametime] Running on iGPU\n'
   fi
 
   # Use a custom game window OR default to --borderless
@@ -244,9 +244,7 @@ _prepare_gamescope() {
   #__gamescope_options="${__gamescope_options} --scaler fill"
 
   # Apply most sharpness through gamescope so it works for OpenGL
-  # Then use vkBasalt for any slight extra
   # 0 is max sharpness, 20 is min sharpness
-  # Slight sharpness by default and drop vkbasalt by default
   __gamescope_options="${__gamescope_options} --filter fsr --fsr-sharpness 12"
 
   # Force cursor grab to keep cursor in focus on Wayland
@@ -323,26 +321,6 @@ _prepare_gamescope() {
   return 0
 }
 
-# vkBasalt
-# https://github.com/DadSchoorse/vkBasalt
-#
-# Use with vkBasalt.conf to enable better CAS in games (gamescope has sharpening but it kinda sux)
-_prepare_vkbasalt() {
-  if [ -d "/usr/lib/extensions/vulkan/vkBasalt" ]; then
-    if [ -n "${GAME_VKB}" ] && [ "${GAME_VKB}" -ne 0 ]; then
-      __game_environment="${__game_environment} ENABLE_VKBASALT=1"
-      _log 'vkBasalt post processing: YES (GAME_VKB=%s)' "${GAME_VKB}"
-    else
-      _log 'vkBasalt post processing: NO (GAME_VKB=%s)' "${GAME_VKB}"
-    fi
-  else
-    _log 'vkBasalt post processing: MISSING (GAME_VKB=%s)' "${GAME_VKB}"
-  fi
-
-  unset GAME_VKB
-  return 0
-}
-
 # Zink OpenGL
 # https://wiki.archlinux.org/title/OpenGL#OpenGL_over_Vulkan_(Zink)
 _prepare_zink() {
@@ -362,7 +340,7 @@ _prepare_zink() {
 # Mangohud
 # https://github.com/flightlessmango/MangoHud
 _prepare_mangohud() {
-  _mangohud_config="fps,frametime,cpu_temp,gpu_temp,ram,vram,swap,cpu_mhz,gpu_core_clock,gpu_mem_clock,resolution,show_fps_limit,vkbasalt,gamemode,fsr,font_size=18,width=400"
+  _mangohud_config="fps,frametime,cpu_temp,gpu_temp,ram,vram,swap,cpu_mhz,gpu_core_clock,gpu_mem_clock,resolution,show_fps_limit,gamemode,fsr,font_size=18,width=400"
 
   if command -v mangohud >/dev/null; then
     if [ -n "${GAME_HUD}" ] && [ "${GAME_HUD}" -ne 0 ]; then
@@ -437,7 +415,6 @@ _prepare() {
   _prepare_env || return 1
   _prepare_gamemode || return 1
   _prepare_obs || return 1
-  _prepare_vkbasalt || return 1
   _prepare_zink || return 1
   _prepare_mangohud || return 1
   _prepare_compat || return 1
@@ -495,6 +472,8 @@ _execute() {
 }
 
 main() {
+  _log 'Wrapper started!'
+
   if [ -n "${GAME_NOSCOPE}" ] && [ "${GAME_NOSCOPE}" -ne 0 ]; then
     _log 'Not using gamescope'
     _gamescope=""
