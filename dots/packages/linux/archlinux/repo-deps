@@ -79,7 +79,6 @@ desktop-file-utils
 device-mapper
 diffutils
 dmidecode
-dnsmasq
 dnssec-anchors
 double-conversion
 dtc
@@ -88,8 +87,8 @@ e2fsprogs
 ebook-tools
 editorconfig-core-c
 edk2-ovmf
+electron42
 elfutils
-ell
 ethtool
 exiv2
 expat
@@ -120,7 +119,6 @@ fwupd-efi
 gawk
 gc
 gcc
-gcc-libs
 gd
 gdb
 gdb-common
@@ -160,7 +158,6 @@ gsettings-desktop-schemas
 gsettings-system-schemas
 gsm
 gssdp
-gst-plugin-pipewire
 gst-plugins-bad-libs
 gst-plugins-base
 gst-plugins-base-libs
@@ -256,7 +253,6 @@ iputils
 iso-codes
 iw
 jansson
-jasper
 jbig2dec
 jbigkit
 jitterentropy
@@ -437,14 +433,12 @@ libadwaita
 libaec
 libaemu
 libaio
-libappindicator
 libarchive
 libasan
 libass
 libassuan
 libasyncns
 libatasmart
-libatomic
 libavc1394
 libavif
 libavtp
@@ -478,8 +472,6 @@ libcups
 libcupsfilters
 libdaemon
 libdatrie
-libdbusmenu-glib
-libdbusmenu-gtk3
 libde265
 libdecor
 libdeflate
@@ -545,7 +537,6 @@ libmbim
 libmd
 libmicrohttpd
 libmm-glib
-libmng
 libmnl
 libmodplug
 libmpc
@@ -569,7 +560,6 @@ libnm
 libnotify
 libnsl
 libnvme
-libobjc
 libogg
 libopenmpt
 libosinfo
@@ -743,6 +733,7 @@ mpfr
 mpg123
 msgpack-c
 mtdev
+mullvad-vpn-daemon
 ncurses
 ndctl
 net-snmp

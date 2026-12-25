@@ -31,7 +31,6 @@ intel-ucode
 inter-font
 iotop
 iperf3
-iwd
 kde-gtk-config
 kernel-modules-hook
 kinfocenter
@@ -46,6 +45,7 @@ lm_sensors
 man-db
 man-pages
 mesa-utils
+mullvad-vpn
 neovim
 nmap
 noto-fonts-emoji
