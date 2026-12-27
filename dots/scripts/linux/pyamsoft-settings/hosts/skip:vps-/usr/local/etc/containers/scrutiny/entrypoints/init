@@ -1,9 +1,9 @@
 #!/usr/bin/sh
 
-# In scrutiny 1.9.0, /bin/sh does not exist.
+# In scrutiny v0.11.0, /bin/sh does not exist.
 # /usr/bin/sh is where shell lives. What the hell?
 
-# scrutiny v0.7.1-v1.9.0 ships with a web folder that has assets
+# scrutiny v0.7.1-v0.11.0 ships with a web folder that has assets
 # that cannot be read because the directory doesn't have
 # exec permission, so icons don't load.
 #
@@ -20,14 +20,16 @@ chmod go= -R /opt/scrutiny/web
 mkdir -p /opt/scrutiny/reports
 chmod -R 700 /opt/scrutiny/reports
 
-# Update the smart database before we get started
-# Use no-verify since we do not have GPG installed in the container
-update-smart-drivedb --no-verify && {
-  # And copy the updated one out of /var/lib/smartmontools/drivedb to /usr/share/smartmontools/ just in case
-  cp /var/lib/smartmontools/drivedb/drivedb.h /usr/share/smartmontools/ || {
-    printf -- 'Failed to copy updated drivedb.h\n'
+if command -v update-smart-drivedb >/dev/null 2>&1; then
+  # Update the smart database before we get started
+  # Use no-verify since we do not have GPG installed in the container
+  update-smart-drivedb --no-verify && {
+    # And copy the updated one out of /var/lib/smartmontools/drivedb to /usr/share/smartmontools/ just in case
+    cp /var/lib/smartmontools/drivedb/drivedb.h /usr/share/smartmontools/ || {
+      printf -- 'Failed to copy updated drivedb.h\n'
+    }
   }
-}
+fi
 
 # Now go!
 exec /init "$@"
