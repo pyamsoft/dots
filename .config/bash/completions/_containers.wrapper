@@ -31,7 +31,7 @@ if ! declare -f __containers >/dev/null 2>&1; then
   __containers() {
     COMPREPLY=()
     local cur="${COMP_WORDS[COMP_CWORD]}"
-    local commands="inspect logs pid ps stats reload restart status stop prune pull teardown"
+    local commands="inspect logs network-prune pid prune ps pull stats reload restart status stop teardown"
 
     if [ "${COMP_CWORD}" -le 1 ]; then
       # shellcheck disable=SC2207
