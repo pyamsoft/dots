@@ -34,25 +34,26 @@ _usage() {
 
 [container]:   Execute ${CONTAINER_CMD} operations on containers
 
-  images       Runs '${CONTAINER_CMD} images', passing all arguments
-  inspect      Runs '${CONTAINER_CMD} inspect', passing all arguments
-  logs         Runs '${CONTAINER_CMD} logs', passing all arguments
-  pid          Returns the PID of the containerized process on the host system
-  ps           Runs '${_ps}', passing all arguments
-  stats        Runs '${CONTAINER_CMD} stats', passing all arguments
+  images            Runs '${CONTAINER_CMD} images', passing all arguments
+  inspect           Runs '${CONTAINER_CMD} inspect', passing all arguments
+  logs              Runs '${CONTAINER_CMD} logs', passing all arguments
+  network-prune     Runs '${CONTAINER_CMD} network prune', passing all arguments
+  pid               Returns the PID of the containerized process on the host system
+  ps                Runs '${_ps}', passing all arguments
+  stats             Runs '${CONTAINER_CMD} stats', passing all arguments
 
 [service]:     Service management related operations
 
-  reload       Runs 'systemctl --user daemon-reload'
-  restart      Runs 'systemctl --user restart container@<name>'
-  status       Runs 'systemctl --user status container@<name>'
-  stop         Runs 'systemctl --user stop container@<name>'
+  reload            Runs 'systemctl --user daemon-reload'
+  restart           Runs 'systemctl --user restart container@<name>'
+  status            Runs 'systemctl --user status container@<name>'
+  stop              Runs 'systemctl --user stop container@<name>'
 
 [system]:      System management related operations
 
-  prune        Runs '${_prune}'
-  pull         Runs 'dotfiles pull'
-  teardown     Runs 'container-teardown <name>'
+  prune             Runs '${_prune}'
+  pull              Runs 'dotfiles pull'
+  teardown          Runs 'container-teardown <name>'
 
 EOF
   )"
@@ -153,6 +154,9 @@ main() {
     ;;
   logs | images | inspect | stats)
     exec "${CONTAINER_CMD}" "${_action}" "$@"
+    ;;
+  network-prune)
+    exec "${CONTAINER_CMD}" network prune "$@"
     ;;
   pid)
     if [ -z "$1" ]; then
