@@ -486,8 +486,13 @@ __finalize_container_dns() {
 
 __cleanup() {
   for _net in ${__container_owned_networks}; do
+
     # shellcheck disable=SC2153
-    "${CONTAINER_CMD}" network rm "${_net}" >/dev/null 2>&1
+    if "${CONTAINER_CMD}" network rm "${_net}" >/dev/null 2>&1; then
+      _log 'Removed container owned network %s' "${_net}"
+    else
+      _elog 'Failed to remove container owned network %s' "${_net}"
+    fi
 
     unset _net
   done
@@ -782,20 +787,29 @@ _containerize() {
   trap 'exit 130' INT
   trap 'exit 143' TERM
 
+  # Fail on errors
+  # Fail on unassigned
+  set -eu
+
   # We are running either daemonized, or under systemd
   # we should just directly exec instead of waiting around with cleanup
-  if [ -n "${PYAM_SYSTEMD}" ] || [ "${CONTAINER_DAEMON}" -eq 1 ]; then
+  if [ -n "${PYAM_SYSTEMD:-}" ] || [ "${CONTAINER_DAEMON}" -eq 1 ]; then
     # Log the commands we use next
-    # Fail on errors
-    # Fail on unassigned
-    set -xeu
+    set -x
 
     # shellcheck disable=SC2153
     exec "${CONTAINER_CMD}" "$@"
   fi
 
+  # Log the commands we use next
+  set -x
+
   "${CONTAINER_CMD}" "$@"
-  return "$?"
+  _rc="$?"
+
+  set +x
+
+  return "${_rc}"
 }
 
 main() {
