@@ -4,9 +4,9 @@
 # shellcheck source=/opt/pyamsoft/lib/container-launch
 . "${PYAMSOFT_PATH}/lib/container-launch"
 
-IMAGE="ghcr.io/starosdev/scrutiny"
+IMAGE="ghcr.io/analogj/scrutiny"
 NAME="${NAME:-scrutiny}"
-TAG="${TAG:-1.82.0-omnibus}"
+TAG="${TAG:-0.11.0-omnibus}"
 
 CONTAINER_ENTRYPOINT="/entrypoints/init"
 
