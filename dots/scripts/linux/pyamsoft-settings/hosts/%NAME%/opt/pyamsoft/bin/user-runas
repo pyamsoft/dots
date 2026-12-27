@@ -28,12 +28,7 @@ _runas() {
 }
 
 main() {
-  # Support the "containers" user or "containers-" delegate
-  if [ "$1" = "containers" ]; then
-    _user="$1"
-  else
-    _user="containers-$1"
-  fi
+  _user="$1"
 
   if ! id -un "${_user}" >/dev/null 2>&1; then
     _elog 'Target user %s does not exist' "${_user}"

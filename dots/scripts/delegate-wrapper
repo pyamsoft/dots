@@ -22,8 +22,8 @@ main() {
     # Eat the "shell" argument
     shift
 
-    # Instead execute container-runas
-    exec "/opt/pyamsoft/bin/container-runas" "${_target_user#containers-}" "$@"
+    # Instead execute user-runas
+    exec "/opt/pyamsoft/bin/user-runas" "${_target_user}" "$@"
   else
     exec sudo -u "${_target_user}" /opt/pyamsoft/bin/container-delegate "$@"
   fi
