@@ -131,7 +131,7 @@ _get_latest_tags() {
           # Only full omni images
           # Only "full" tags
           # Exclude a "buggy" v1.53.1 release tag
-          grep 'omnibus' | grep -v 'collector' | grep -v '^v' | grep -E '[0-9]+\.[0-9]+\.[0-9]+'
+          grep 'omnibus' | grep -v 'collector' | grep -E '[0-9]+\.[0-9]+\.[0-9]+'
           ;;
         */go2rtc)
           # Only "hardware" tags
