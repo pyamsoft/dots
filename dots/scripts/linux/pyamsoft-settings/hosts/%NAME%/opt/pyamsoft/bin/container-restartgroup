@@ -14,7 +14,7 @@ __running_containers=""
 
 _prune_network() {
   _log 'Pruning container networks...'
-  "${__containers_user}" network-prune || {
+  "${__containers_user}" network-prune --force || {
     _elog 'Failed to prune container networks'
     return 1
   }
