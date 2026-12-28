@@ -5,7 +5,7 @@
 _cfg="${XDG_CONFIG_HOME:-${HOME}/.config}"
 
 ##
-# Source our pyamsoft bashrc
+# Source our pyamsoft bash profile
 #
 # Arguments always provided as:
 #
