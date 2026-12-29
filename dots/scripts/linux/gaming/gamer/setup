@@ -69,16 +69,6 @@ EOF
 _bash_files() {
   _elog 'Install user bash profile files: %s' "${_target_user}"
 
-  sudo cp ./gaming-bashrc /home/"${_target_user}"/.bashrc || {
-    _elog 'Failed to install bashrc for %s' "${_target_user}"
-    return 1
-  }
-
-  sudo cp ./gaming-bash_profile /home/"${_target_user}"/.bash_profile || {
-    _elog 'Failed to install bash_profile for %s' "${_target_user}"
-    return 1
-  }
-
   sudo cp ./gaming-bash_logout /home/"${_target_user}"/.bash_logout || {
     _elog 'Failed to install bash_logout for %s' "${_target_user}"
     return 1
