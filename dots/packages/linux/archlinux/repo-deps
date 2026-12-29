@@ -50,7 +50,6 @@ catatonit
 cdparanoia
 cfitsio
 cifs-utils
-cjson
 clinfo
 composefs
 conmon
@@ -79,6 +78,7 @@ desktop-file-utils
 device-mapper
 diffutils
 dmidecode
+dnsmasq
 dnssec-anchors
 double-conversion
 dtc
@@ -433,6 +433,7 @@ libadwaita
 libaec
 libaemu
 libaio
+libappindicator
 libarchive
 libasan
 libass
@@ -472,6 +473,8 @@ libcups
 libcupsfilters
 libdaemon
 libdatrie
+libdbusmenu-glib
+libdbusmenu-gtk3
 libde265
 libdecor
 libdeflate
