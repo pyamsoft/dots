@@ -2,6 +2,7 @@
 filesystems=xdg-download;
 devices=all;
 shared=network;
+sockets=pulseaudio;
 
 [Environment]
 ELECTRON_OZONE_PLATFORM_HINT=wayland

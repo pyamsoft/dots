@@ -1,5 +1,5 @@
 [Context]
 filesystems=xdg-download;/run/udev:ro;
-sockets=cups;
+sockets=cups;pulseaudio;
 devices=all;
 shared=network;

@@ -3,6 +3,3 @@ shared=network;
 sockets=pulseaudio;
 devices=all;
 filesystems=xdg-run/pipewire-0;xdg-videos;
-
-[Session Bus Policy]
-org.freedesktop.ScreenSaver=talk

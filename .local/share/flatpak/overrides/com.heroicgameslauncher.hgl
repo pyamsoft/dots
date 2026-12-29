@@ -10,8 +10,4 @@ devices=input;
 org.freedesktop.ScreenSaver=talk
 
 [Environment]
-SDL_VIDEODRIVER=
-SDL_AUDIODRIVER=
-SDL_AUDIO_DRIVER=
-SDL_VIDEO_DRIVER=
 PULSE_LATENCY_MSEC=30

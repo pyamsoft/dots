@@ -6,13 +6,6 @@ unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRI
 shared=ipc;network;
 sockets=pulseaudio;x11;
 
-[Session Bus Policy]
-org.freedesktop.ScreenSaver=talk
-
 [Environment]
-SDL_VIDEODRIVER=
-SDL_AUDIODRIVER=
-SDL_AUDIO_DRIVER=
 PULSE_LATENCY_MSEC=30
-SDL_VIDEO_DRIVER=
 QT_STYLE_OVERRIDE=
