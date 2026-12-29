@@ -30,7 +30,7 @@ Defaults secure_path="/opt/pyamsoft/containers/sbin:/opt/pyamsoft/containers/bin
 Defaults env_keep += "*_proxy *_PROXY"
 
 # Keep only PYAMSOFT_PATH
-Defaults env_keep += "PYAMSOFT_PATH"
+Defaults env_keep += "PYAMSOFT_PATH=/opt/pyamsoft"
 
 # Preserve editor environment variables
 # Preserve editor environment variables
