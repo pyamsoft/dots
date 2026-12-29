@@ -1,8 +1,8 @@
 [Context]
 filesystems=!xdg-run/app/com.discordapp.Discord;
 unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;
-shared=ipc;network;
-sockets=pulseaudio;x11;
+shared=network;
+sockets=pulseaudio;
 
 [Environment]
 SDL_VIDEODRIVER=

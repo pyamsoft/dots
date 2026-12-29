@@ -1,4 +1,4 @@
 [Context]
 filesystems=xdg-download;
 devices=all;
-shared=ipc;network;
+shared=network;

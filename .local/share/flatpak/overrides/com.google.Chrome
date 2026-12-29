@@ -2,4 +2,4 @@
 filesystems=xdg-download;
 sockets=cups;pulseaudio;
 devices=all;
-shared=ipc;network;
+shared=network;

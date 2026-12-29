@@ -1,4 +1,4 @@
 [Context]
-shared=!network
-sockets=!ssh-auth
+shared=!network;!ipc;
+sockets=!session-bus;!system-bus;!x11;!fallback-x11;!inherit-wayland-socket;!pulseaudio;!cups;!gpg-agent;!pcsc;!ssh-auth;wayland;
 filesystems=~/.keepass;

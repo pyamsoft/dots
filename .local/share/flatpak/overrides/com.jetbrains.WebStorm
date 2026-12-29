@@ -1,5 +1,5 @@
 [Context]
 features=devel;multiarch;
 devices=all;
-sockets=wayland;x11;
-shared=ipc;network;
+sockets=wayland;
+shared=network;
