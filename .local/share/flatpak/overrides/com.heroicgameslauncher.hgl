@@ -3,6 +3,8 @@ filesystems=!~/Games/Heroic;
 unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;
 shared=ipc;network;
 sockets=pulseaudio;x11;
+features=multiarch;
+devices=input;
 
 [Environment]
 SDL_VIDEODRIVER=
