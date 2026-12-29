@@ -1,0 +1,5 @@
+[Context]
+shared=network;
+sockets=pulseaudio;
+devices=all;
+filesystems=xdg-run/pipewire-0;xdg-videos;
