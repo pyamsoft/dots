@@ -97,26 +97,22 @@ _local_install() {
   _log 'SUDO: Attempt local install script %s into target %s/bin' "${script}" "${target}"
 
   t="${target}/bin/$(basename "${script}")"
+  target_user="$(basename "${target}")"
 
-  sudo cp -f "${current_directory}/${script}" "$t" || {
-    _elog 'Failed to copy script %s into host %s' "${script}" "${target}"
+  # The target user controls everything under their home, so a path in there may be a symlink to anywhere.
+  # Never write to it as root.
+  #
+  # shellcheck disable=SC2016,SC2024
+  sudo -u "${target_user}" -- sh -c 'umask 077 && rm -f -- "$1" && cat >"$1" && chmod 700 -- "$1"' -- "$t" <"${current_directory}/${script}" || {
+    _elog 'Failed to install script %s into host %s' "${script}" "${target}"
     return 1
-  }
-
-  sudo chown "$(basename "${target}"):$(basename "${target}")" "$t" || {
-    _elog 'Failed to own script %s as target user %s' "${script}" "$(basename "${target}")"
-    return 1
-  }
-
-  sudo chmod 700 "$t" || {
-    _elog 'Failed to mark script %s executable for host %s' "${script}" "${target}"
-    return 2
   }
 
   _log 'SUDO:    %s installed for %s' "${script}" "$t"
 
   unset t
   unset target
+  unset target_user
   unset script
   unset current_directory
   return 0

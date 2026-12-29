@@ -21,6 +21,24 @@ _elog() {
   return 0
 }
 
+##
+# Run a command as the target user
+#
+# The target user controls everything under their home, so a path in there may be a symlink to anywhere.
+# Never touch those paths as root.
+_as_target() {
+  sudo -u "${_target_user}" -- "$@" || return 1
+  return 0
+}
+
+##
+# Write stdin to a file as the target user, replacing whatever is there
+_write_as_target() {
+  # shellcheck disable=SC2016
+  _as_target sh -c 'umask 077 && rm -f -- "$1" && cat >"$1"' -- "$1" || return 1
+  return 0
+}
+
 _has_user() {
   if id -u "${_target_user}" >/dev/null 2>&1; then
     _log 'Target user %s already exists!' "${_target_user}"
@@ -33,7 +51,7 @@ _has_user() {
 _install_launcher() {
   _elog 'Install user launcher: %s' "${_target_user}"
 
-  cat <<EOF | sudo tee /home/"${_target_user}"/bin/launcher >/dev/null || {
+  cat <<EOF | _write_as_target /home/"${_target_user}"/bin/launcher || {
 #!/bin/sh
 
 # Export graphical environment if it exists
@@ -69,7 +87,7 @@ EOF
 _bash_files() {
   _elog 'Install user bash profile files: %s' "${_target_user}"
 
-  sudo cp ./gaming-bash_logout /home/"${_target_user}"/.bash_logout || {
+  _write_as_target /home/"${_target_user}"/.bash_logout <./gaming-bash_logout || {
     _elog 'Failed to install bash_logout for %s' "${_target_user}"
     return 1
   }
@@ -80,7 +98,7 @@ _bash_files() {
 _make_dirs() {
   _log 'Make user directories: %s' "${_target_user}"
 
-  sudo mkdir -p \
+  _as_target mkdir -p \
     /home/"${_target_user}"/bin \
     /home/"${_target_user}"/.cache \
     /home/"${_target_user}"/.config/systemd/user \
@@ -92,28 +110,34 @@ _make_dirs() {
 _take_ownership() {
   _log 'Claim user ownership: %s' "${_target_user}"
 
-  # Update access perms
-  sudo chown "${_target_user}:${_target_user}" -R /home/"${_target_user}" || {
+  # Needs root. Do not follow symlinks
+  sudo chown -h -R -P "${_target_user}:${_target_user}" /home/"${_target_user}" || {
     _elog 'Failed to own %s home' "${_target_user}"
     return 1
   }
 
-  sudo chmod o-rwx -R /home/"${_target_user}" || {
+  return 0
+}
+
+_restrict_perms() {
+  _log 'Restrict home permissions: %s' "${_target_user}"
+
+  _as_target chmod o-rwx -R /home/"${_target_user}" || {
     _elog 'Failed to close off %s home to OTHER' "${_target_user}"
     return 1
   }
 
-  sudo chmod g+rwX -R /home/"${_target_user}" || {
+  _as_target chmod g+rwX -R /home/"${_target_user}" || {
     _elog 'Failed to allow %s home to GROUP' "${_target_user}"
     return 1
   }
 
-  sudo chmod u+rwX -R /home/"${_target_user}" || {
+  _as_target chmod u+rwX -R /home/"${_target_user}" || {
     _elog 'Failed to allow %s home to USER' "${_target_user}"
     return 1
   }
 
-  sudo chmod 700 /home/"${_target_user}"/bin/launcher || {
+  _as_target chmod 700 /home/"${_target_user}"/bin/launcher || {
     _elog 'Failed to exec-mark bin scripts for user %s' "${_target_user}"
     return 1
   }
@@ -124,7 +148,7 @@ _take_ownership() {
 _mask_systemd() {
   _log 'Mask systemctl services: %s' "${_target_user}"
 
-  sudo mkdir -p /home/"${_target_user}"/.config/systemd/user || {
+  _as_target mkdir -p /home/"${_target_user}"/.config/systemd/user || {
     _elog 'Failed to mkdir target systemctl config.d'
     return 1
   }
@@ -133,7 +157,7 @@ _mask_systemd() {
   # current user's pulseaudio server. This way we can control the volume of all applications from the same
   # sound server
   for _s in "pipewire.service" "pipewire-pulse.service" "pipewire.socket" "pipewire-pulse.socket"; do
-    sudo ln -s -f /dev/null /home/"${_target_user}"/.config/systemd/user/"${_s}" || {
+    _as_target ln -s -f /dev/null /home/"${_target_user}"/.config/systemd/user/"${_s}" || {
       _elog 'Failed to mask %s' "${_s}"
       return 1
     }
@@ -175,11 +199,14 @@ main() {
     _create_user || return 1
   fi
 
+  # Must be first, everything after this runs as the target user
+  _take_ownership || return 1
+
   _make_dirs || return 1
   _bash_files || return 1
   _mask_systemd || return 1
   _install_launcher || return 1
-  _take_ownership || return 1
+  _restrict_perms || return 1
 
   return 0
 }
