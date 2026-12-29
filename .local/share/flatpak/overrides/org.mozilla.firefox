@@ -1,5 +1,5 @@
 [Context]
-filesystems=xdg-download;
+filesystems=xdg-download;/run/udev:ro;
 sockets=cups;
 devices=all;
 shared=network;

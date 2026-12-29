@@ -1,10 +1,13 @@
 [Context]
-filesystems=!~/Games/Heroic;
+filesystems=/run/udev:ro;!~/Games/Heroic;
 unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;
 shared=ipc;network;
 sockets=pulseaudio;x11;
 features=multiarch;
 devices=input;
+
+[Session Bus Policy]
+org.freedesktop.ScreenSaver=talk
 
 [Environment]
 SDL_VIDEODRIVER=

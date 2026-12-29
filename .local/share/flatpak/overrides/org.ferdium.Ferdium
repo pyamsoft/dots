@@ -2,3 +2,6 @@
 filesystems=xdg-download;
 devices=all;
 shared=network;
+
+[Environment]
+ELECTRON_OZONE_PLATFORM_HINT=wayland

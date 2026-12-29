@@ -6,6 +6,9 @@ unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRI
 sockets=pulseaudio;!wayland;x11;
 shared=ipc;network;
 
+[Session Bus Policy]
+org.freedesktop.ScreenSaver=talk
+
 [Environment]
 SDL_VIDEODRIVER=
 SDL_AUDIODRIVER=
