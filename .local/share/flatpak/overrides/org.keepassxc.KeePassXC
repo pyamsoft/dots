@@ -1,4 +1,7 @@
 [Context]
-shared=!network;!ipc;
-sockets=!session-bus;!system-bus;!x11;!fallback-x11;!inherit-wayland-socket;!pulseaudio;!cups;!gpg-agent;!pcsc;!ssh-auth;wayland;
+shared=!ipc;!network;
+sockets=!cups;!fallback-x11;!gpg-agent;!inherit-wayland-socket;!pcsc;!pulseaudio;!session-bus;!ssh-auth;!system-bus;wayland;!x11;
 filesystems=~/.keepass;
+
+[Session Bus Policy]
+org.freedesktop.ScreenSaver=talk
