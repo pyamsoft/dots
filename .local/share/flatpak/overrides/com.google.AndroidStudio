@@ -1,8 +1,11 @@
 [Context]
 features=devel;multiarch;
 devices=all;
-sockets=wayland;pulseaudio;
+sockets=wayland;pulseaudio;x11;
 shared=ipc;network;
+
+[System Bus Policy]
+org.freedesktop.Avahi=talk
 
 [Environment]
 PULSE_LATENCY_MSEC=30
