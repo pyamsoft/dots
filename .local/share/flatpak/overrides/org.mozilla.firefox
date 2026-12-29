@@ -2,3 +2,4 @@
 filesystems=xdg-download;
 sockets=cups;
 devices=all;
+shared=ipc;network;

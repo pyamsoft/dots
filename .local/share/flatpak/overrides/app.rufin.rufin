@@ -1,2 +1,4 @@
 [Context]
 filesystems=xdg-music;
+shared=network;
+sockets=pulseaudio;

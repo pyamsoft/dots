@@ -1,3 +1,3 @@
 [Context]
 filesystems=xdg-download;
-
+shared=network;

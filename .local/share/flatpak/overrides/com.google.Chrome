@@ -1,4 +1,5 @@
 [Context]
 filesystems=xdg-download;
-sockets=cups;
+sockets=cups;pulseaudio;
 devices=all;
+shared=ipc;network;

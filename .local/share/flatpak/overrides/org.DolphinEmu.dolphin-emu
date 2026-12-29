@@ -3,11 +3,13 @@ filesystems=!xdg-run/app/com.discordapp.Discord;
 features=bluetooth;
 devices=all;input;
 unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;QT_STYLE_OVERRIDE;
+shared=ipc;network;
+sockets=pulseaudio;
 
 [Environment]
-PULSE_LATENCY_MSEC=30
 SDL_VIDEODRIVER=
 SDL_AUDIODRIVER=
 SDL_AUDIO_DRIVER=
+PULSE_LATENCY_MSEC=30
 SDL_VIDEO_DRIVER=
 QT_STYLE_OVERRIDE=

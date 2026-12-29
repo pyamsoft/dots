@@ -3,7 +3,8 @@ filesystems=!xdg-run/app/com.discordapp.Discord;
 features=bluetooth;
 devices=all;input;
 unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;
-sockets=!wayland;x11;
+sockets=pulseaudio;!wayland;x11;
+shared=ipc;network;
 
 [Environment]
 SDL_VIDEODRIVER=

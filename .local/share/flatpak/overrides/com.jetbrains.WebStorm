@@ -1,4 +1,5 @@
 [Context]
 features=devel;multiarch;
-filesystems=!xdg-run/keyring;
-sockets=x11;!wayland;
+devices=all;
+sockets=wayland;x11;
+shared=ipc;network;
