@@ -3,6 +3,3 @@ filesystems=!xdg-run/app/com.discordapp.Discord;
 unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;
 shared=network;
 sockets=pulseaudio;
-
-[Session Bus Policy]
-org.freedesktop.ScreenSaver=talk

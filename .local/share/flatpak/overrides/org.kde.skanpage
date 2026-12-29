@@ -2,5 +2,5 @@
 shared=network;
 devices=all;input;usb;
 
-[Session Bus Policy]
+[System Bus Policy]
 org.freedesktop.Avahi=talk
