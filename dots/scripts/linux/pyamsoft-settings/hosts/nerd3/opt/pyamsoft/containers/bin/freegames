@@ -8,7 +8,7 @@ set -f
 
 IMAGE="ghcr.io/feldorn/free-games-claimer"
 NAME="${NAME:-freegames}"
-TAG="${TAG:-2.3.19}"
+TAG="${TAG:-2.13.19}"
 
 CONTAINER_PULL_POLICY="newer"
 
