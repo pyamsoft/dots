@@ -9,7 +9,7 @@ set -f
 # Define a basename here, which will be re-evaluated later once a MODE is defined
 BASENAME="beszel"
 NAME="${NAME:-${BASENAME}}"
-TAG="${TAG:-0.21.2}"
+TAG="${TAG:-0.22.0}"
 
 # The SSH key used by hub and agents to auth each other
 BESZEL_KEY=""
