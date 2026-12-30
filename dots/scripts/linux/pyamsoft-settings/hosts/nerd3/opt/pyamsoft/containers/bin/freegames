@@ -6,9 +6,9 @@
 
 set -f
 
-IMAGE="ghcr.io/vogler/free-games-claimer"
+IMAGE="ghcr.io/feldorn/free-games-claimer"
 NAME="${NAME:-freegames}"
-TAG="${TAG:-dev}"
+TAG="${TAG:-2.3.19}"
 
 CONTAINER_PULL_POLICY="newer"
 
@@ -24,6 +24,9 @@ _prep_caps() {
 _prep_ports() {
   # Allow local connection to TurboVNC
   _add_ports -p "127.0.0.1:6080:6080/tcp"
+
+  # Dashboard
+  _add_ports -p "127.0.0.1:6081:7080/tcp"
   return 0
 }
 
