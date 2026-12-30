@@ -4,7 +4,7 @@ table inet dns0
 delete table inet dns0
 
 table inet dns0 {
-comment "dns0 interface: local machine only + DNS redirect"
+  comment "dns0 interface: local machine only + DNS redirect"
 
   chain input {
     type filter hook input priority filter - 10; policy accept;
