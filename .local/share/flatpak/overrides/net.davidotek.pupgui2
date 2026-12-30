@@ -1,0 +1,4 @@
+[Context]
+shared=ipc;network;
+sockets=x11;
+filesystems=~/stl:create;~/.steam;~/.local/share/Steam;
