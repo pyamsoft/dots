@@ -19,7 +19,7 @@ A dummy interface called `dns0` is setup via either NetworkManager system-connec
 The dummy interface lives on `169.254.53.35`
 and can be used as the "inter container interface" mainly for things like using the host DNS caching
 
-nftable rules live in `/etc/nftables.d/` that can be enabled with the `/etc/systemd/system/nft-table@.service`
+nftables rules live in `/etc/nftables.d/` that can be enabled with the `/etc/systemd/system/nft-table@.service`
 to manage various "drop-in" tables
 
 To make your own dummy interface:
@@ -29,7 +29,6 @@ $ nmcli connection add type dummy ifname <iface-name> con-name <connection-name>
     ipv4.never-default true \
     ipv6.method disabled
 ```
-
 
 ### Static IPv6
 
@@ -53,15 +52,10 @@ You will need to "reapply" device settings
 
 ### Proxy
 
-For proxy usage
+In many cases you should be able to use `proxybridge-gui` for complete, system wide proxy
+without individual application configuration.
 
-- First you should run `apply-http-proxy default` to see the settings, and then
-  `eval $(apply-http-proxy default)` to set the environment.
-- For systemd services that need proxy access, you should run `apply-http-proxy systemd-apply`
-  first, and then restart any services that need to use the proxy.
-- For git, update your git-ssh config to use the socat proxy line
-
-### RDP
+#### RDP
 
 - You can use RDP over the proxy by creating an SSH tunnel on the machine and then forwarding client to that
   - Do not use the SSH tunnel settings your RDP client (remmina/krdc)
@@ -71,7 +65,7 @@ For proxy usage
 
 - Make sure you have `socat` installed, or `proxytunnel`
 - Make sure you have an SSH config entry for `<ssh-destination>` that includes either of these lines
-  - This example is assuming you are using `TetherFi`
+  - This example is assuming you are using `TetherFuseNet`
 
 ```bash
 ProxyCommand /usr/bin/proxytunnel -q -p 192.168.49.1:8228 -d %h:%p
@@ -93,13 +87,6 @@ I code with a monospace Comic Sans like font. Yes, I am serious.
 Currently I'm using a fork of "Comic Shanns", found here on github:  
 [you have been warned](https://github.com/ryanoasis/nerd-fonts/tree/master/src/unpatched-fonts/ComicShannsMono)
 
-### USBGuard
-
-[Make sure you setup USBGuard](https://wiki.archlinux.org/title/USBGuard)
-`usbguard generate-policy > /etc/usbguard/rules.conf`
-
-Otherwise, if another service starts usbguard somehow, you will be locked out!
-
 ### Overclocking / Undervolting
 
 #### GPU
@@ -111,6 +98,7 @@ specifying the group in `/etc/lact/config.yaml`
 #### CPU
 
 For CPU clocking, I use my own developed utility called `pstate-frequency`
+For thermal based clocking, I use my own developed utility called `thrapl`
 
 ### Firmware Update
 
@@ -120,6 +108,9 @@ I prefer `fwupd` and using the `org.gnome.Firmware` flatpak for the frontend.
 To enable `fwupd.service`, you may wish to mask `passim.service`, which
 for example reports problems on my machine and prevents fwupd from running.
 
+Running `fwupdmgr upgrade` may lead to errors like "read-only filesystem" even though efivars is rw
+This is because fwupdmgr runs in a namespace, use `fwupdtool` to run directly as your user.
+
 #### OPNsense
 
 See the following:
@@ -127,64 +118,6 @@ https://forum.opnsense.org/index.php?PHPSESSID=6t495rgeffabnr335eigncfkco&topic=
 https://github.com/nightcomdev/opnsense/tree/main/i226-firmware-upgrade
 
 The current device used requires the 2MB version
-
-### Containers
-
-For video acceleration in docker, make sure you
-[setup hardware accel in the container](https://jellyfin.org/docs/general/administration/hardware-acceleration#hardware-acceleration-on-docker-linux)
-
-Use `podman` instead of `docker` to avoid the root daemon
-
-To inspect a container more deeply, use `CONTAINER_DEBUG=1` to mount a `busybox` or `toolbox` binary
-from the host into the container at `/run/busybox`. You can install all binary links via `/run/busybox --install -s /run/bin`.
-`/run/bin` is a tmpfs mounted while the DEBUG container is running.
-
-### Flatpak
-
-#### Dark MOde
-
-For Dark Mode you'll need the following flatpaks for the correct runtime (assuming GNOME)
-
-QT:
-`QAdwaitaDecorations`
-`QGnomePlatform`
-`QGnomePlatform-decorations`
-
-GTK:
-See the `themepak` script, which copies your GTK theme into the user folders
-
-### Steam (Flatpak)
-
-See notes in `dots/scripts/gaming/README.md`
-
-### Secure Boot
-
-You should install `sbctl` to easily manage secure boot, and reference the Arch wiki for usage.
-On specific machines, the secure boot BIOS process is a little janky. On my minisforum UM780XTX it is as follows
-
-At any point if you are asked to "restore factory keys" or "reboot without saving", DO NOT DO IT.
-
-- Boot into Admin BIOS -> Security -> Secure Boot
-- You should see you are in "User" or "Standard" mode at the top
-- Disable Secure Boot
-- Set to Custom Mode
-- Manually restore the factory keys
-- Enable setup mode
-- Reboot the machine, go into BIOS again
-- Boot into Admin BIOS -> Security -> Secure Boot
-- You should see you are in "User" or "Standard" mode at the top
-- Enable setup mode (it should be allowed and the machine still in Custom mode with Disabled SB)
-- Now at the top you should see you are in "Setup" mode instead of "User"
-- DO NOT REBOOT - IF YOU REBOOT YOU WILL LEAVE SETUP MODE
-- Go to the boot override and select your main boot device.
-- Verify you are in setup mode via `sbctl status` and enroll your keys
-
-### Firmware updates
-
-Running `fwupdmgr upgrade` may lead to errors like "read-only filesystem" even though efivars is rw
-This is because fwupdmgr runs in a namespace, use `fwupdtool` to run directly as your user.
-
-## Tweaks
 
 ### FS performance
 
