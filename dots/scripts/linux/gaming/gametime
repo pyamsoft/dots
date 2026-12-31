@@ -3,15 +3,15 @@
 NAME="gametime"
 
 # Variables
-__gamescope_options=""
-__game_environment=""
-__game_tools=""
-__env_tools=""
-__has_egpu=""
+__gamescope_options="${__gamescope_options:-}"
+__game_environment="${__game_environment:-}"
+__game_tools="${__game_tools:-}"
+__env_tools="${__env_tools:-}"
+__has_egpu="${__has_egpu:-}"
 
 # 05/23/2025
 # Enabling --steam causes no gamescope window to show up
-_ENABLE_STEAM_INTEGRATION=0
+ENABLE_STEAM_INTEGRATION="${ENABLE_STEAM_INTEGRATION:-0}"
 
 ##
 # Logs a message with newline, formatting, and a name tag
@@ -26,20 +26,19 @@ _log() {
 }
 
 _prepare_mesa_env() {
-  # Disable vertical blank for OpenGL
-  export vblank_mode=0
+  # Disable vsync by default, but let individual apps turn it on
+  export vblank_mode=1
   __game_environment="${__game_environment} vblank_mode=${vblank_mode}"
-
-  # Use Vulkan immediate mode (uncapped FPS and no vblank)
-  # https://docs.mesa3d.org/envvars.html
-  export MESA_VK_WSI_PRESENT_MODE="immediate"
-  __game_environment="${__game_environment} MESA_VK_WSI_PRESENT_MODE=${MESA_VK_WSI_PRESENT_MODE}"
 
   # Enable threading
   export mesa_glthread=true
   __game_environment="${__game_environment} mesa_glthread=${mesa_glthread}"
 
   # Try some intel bullshit
+  #
+  # Dec 31 2026
+  # Without this, the Intel JAY shader compiler crashes ReadyOrNot and causes
+  # weird stutter in CS2
   __game_environment="${__game_environment} INTEL_DEBUG=no-jay"
 
   return 0
@@ -354,7 +353,7 @@ _prepare() {
 
 _enable_steam_options() {
   # If we are running in steam, add --steam option, otherwise do not (causes weird window issues)
-  if [ "${_ENABLE_STEAM_INTEGRATION}" -eq 1 ]; then
+  if [ "${ENABLE_STEAM_INTEGRATION}" -eq 1 ]; then
     if [ "${FLATPAK_ID}" = "com.valvesoftware.Steam" ]; then
       __gamescope_options="${__gamescope_options} --steam"
       _log 'Steam specific gamescope options: YES (flatpak)'
