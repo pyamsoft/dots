@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -f
+
 NAME="gametime"
 
 # Variables
@@ -430,7 +432,9 @@ main() {
     _log 'Failed execute'
     return 1
   }
+
+  return 0
 }
 
-main "$@" || exit 1
-exit 0
+main "$@"
+exit "$?"
