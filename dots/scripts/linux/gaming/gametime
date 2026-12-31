@@ -41,7 +41,8 @@ _prepare_mesa_env() {
   # Dec 31 2026
   # Without this, the Intel JAY shader compiler crashes ReadyOrNot and causes
   # weird stutter in CS2
-  __game_environment="${__game_environment} INTEL_DEBUG=no-jay"
+  # __game_environment="${__game_environment} INTEL_DEBUG=no-jay"
+  __game_environment="${__game_environment} anv_disable_jay=true"
 
   # Keep more compiled shaders, to avoid recompiling
   __game_environment="${__game_environment} MESA_SHADER_CACHE_MAX_SIZE=${MESA_SHADER_CACHE_MAX_SIZE:-12G}"
