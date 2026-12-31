@@ -39,6 +39,9 @@ _prepare_mesa_env() {
   export mesa_glthread=true
   __game_environment="${__game_environment} mesa_glthread=${mesa_glthread}"
 
+  # Try some intel bullshit
+  __game_environment="${__game_environment} INTEL_DEBUG=no-jay"
+
   return 0
 }
 
@@ -183,6 +186,9 @@ _prepare_gamescope() {
   __gamescope_options="${__gamescope_options} --output-width ${output_width}"
   __gamescope_options="${__gamescope_options} --nested-height ${nested_height}"
   __gamescope_options="${__gamescope_options} --nested-width ${nested_width}"
+
+  # VRR
+  # __gamescope_options="${__gamescope_options} --adaptive-sync"
 
   # Scale the window to fill
   #
