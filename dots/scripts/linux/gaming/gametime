@@ -35,72 +35,19 @@ _prepare_mesa_env() {
   export MESA_VK_WSI_PRESENT_MODE="immediate"
   __game_environment="${__game_environment} MESA_VK_WSI_PRESENT_MODE=${MESA_VK_WSI_PRESENT_MODE}"
 
-  # Copy over some environment fixes from gamescope-session
-  # https://github.com/ChimeraOS/gamescope-session/blob/main/usr/share/gamescope-session-plus/gamescope-session-plus
-  ############################################
-
   # Enable threading
   export mesa_glthread=true
   __game_environment="${__game_environment} mesa_glthread=${mesa_glthread}"
-
-  # Don't wait for buffers to idle on the client side before sending them to gamescope
-  export vk_xwayland_wait_ready=false
-  __game_environment="${__game_environment} vk_xwayland_wait_ready=${vk_xwayland_wait_ready}"
 
   return 0
 }
 
 _prepare_proton_env() {
-  # Enable NVAPI for Nvidia GPUs
-  export PROTON_ENABLE_NVAPI=1
-  __game_environment="${__game_environment} PROTON_ENABLE_NVAPI=${PROTON_ENABLE_NVAPI}"
-
-  # Report Nvidia GPU is AMD
-  export PROTON_HIDE_NVIDIA_GPU=0
-  __game_environment="${__game_environment} PROTON_HIDE_NVIDIA_GPU=${PROTON_HIDE_NVIDIA_GPU}"
-
-  # Avoid free to fix crashes in some games around playing multimedia video
-  export PROTON_HEAP_DELAY_FREE=1
-  __game_environment="${__game_environment} PROTON_HEAP_DELAY_FREE=${PROTON_HEAP_DELAY_FREE}"
-
   # Borderless window
   export PROTON_NO_WM_DECORATION=1
   export WINE_NO_WM_DECORATION=1
   __game_environment="${__game_environment} PROTON_NO_WM_DECORATION=${PROTON_NO_WM_DECORATION}"
   __game_environment="${__game_environment} WINE_NO_WM_DECORATION=${WINE_NO_WM_DECORATION}"
-
-  # Fix input in some games that expect SDL
-  export PROTON_PREFER_SDL=1
-  export WINE_PREFER_SDL=1
-  __game_environment="${__game_environment} PROTON_PREFER_SDL=${PROTON_PREFER_SDL}"
-  __game_environment="${__game_environment} WINE_PREFER_SDL=${WINE_PREFER_SDL}"
-
-  # Copy over some environment fixes from gamescope-session
-  # https://github.com/ChimeraOS/gamescope-session/blob/main/usr/share/gamescope-session-plus/gamescope-session-plus
-  ############################################
-
-  # To expose vram info from radv
-  export WINEDLLOVERRIDES="dxgi=n"
-  __game_environment="${__game_environment} WINEDLLOVERRIDES=${WINEDLLOVERRIDES}"
-
-  return 0
-}
-
-_prepare_dxvk_env() {
-  # Fun random DXVK variables!
-  # https://www.reddit.com/r/linux_gaming/comments/1cyl7us/guide_to_make_xdefiant_work_without_issues_no/
-  export DXVK_NVAPI_ALLOW_OTHER_DRIVERS=1
-  __game_environment="${__game_environment} DXVK_NVAPI_ALLOW_OTHER_DRIVERS=${DXVK_NVAPI_ALLOW_OTHER_DRIVERS}"
-
-  # Copy over some environment fixes from gamescope-session
-  # https://github.com/ChimeraOS/gamescope-session/blob/main/usr/share/gamescope-session-plus/gamescope-session-plus
-  ############################################
-
-  # Fix bugs in old vkd3d
-  export VKD3D_SWAPCHAIN_LATENCY_FRAMES=3
-  __game_environment="${__game_environment} VKD3D_SWAPCHAIN_LATENCY_FRAMES=${VKD3D_SWAPCHAIN_LATENCY_FRAMES}"
-
-  ############################################
 
   return 0
 }
@@ -132,7 +79,6 @@ _prepare_sdl_env() {
 _prepare_env() {
   _prepare_mesa_env || return 1
   _prepare_proton_env || return 1
-  _prepare_dxvk_env || return 1
   _prepare_sdl_env || return 1
 
   return 0
@@ -283,28 +229,6 @@ _prepare_gamescope() {
   #   __game_environment="${__game_environment} WAYLAND_DISPLAY=${WAYLAND_DISPLAY}"
   # fi
   unset WAYLAND_DISPLAY
-
-  # Use the SDL backend
-  #
-  # Otherwise we run with gamescope-wl on wayland, but we want normal gamescope
-  #
-  # The wayland backend has some bugs still with things like mouse control that seem
-  # to be fixed by SDL
-  # 05/13/2025
-  _log 'Force running with SDL backend'
-  __gamescope_options="${__gamescope_options} --backend sdl"
-
-  # Copy over some environment fixes from gamescope-session
-  # https://github.com/ChimeraOS/gamescope-session/blob/main/usr/share/gamescope-session-plus/gamescope-session-plus
-  ############################################
-
-  # Some kind of color stream
-  export GAMESCOPE_NV12_COLORSPACE="k_EStreamColorspace_BT601"
-  __game_environment="${__game_environment} GAMESCOPE_NV12_COLORSPACE=${GAMESCOPE_NV12_COLORSPACE}"
-
-  # Temporary crutch until dummy plane interactions / etc are figured out
-  export GAMESCOPE_DISABLE_ASYNC_FLIPS=1
-  __game_environment="${__game_environment} GAMESCOPE_DISABLE_ASYNC_FLIPS=${GAMESCOPE_DISABLE_ASYNC_FLIPS}"
 
   ############################################
 
