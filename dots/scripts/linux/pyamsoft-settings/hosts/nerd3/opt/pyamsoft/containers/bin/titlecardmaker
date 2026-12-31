@@ -1,0 +1,55 @@
+#!/bin/sh
+
+# Source our common library
+# shellcheck source=/opt/pyamsoft/lib/container-launch
+. "${PYAMSOFT_PATH}/lib/container-launch"
+
+NAME="titlecardmaker"
+IMAGE="ghcr.io/titlecardmaker/titlecardmaker"
+TAG="v1"
+
+_prep_mounts() {
+  _mount_bind "${CONTAINER_RUNTIME_DIR}/${NAME}/config" "/config" || return 1
+
+  return 0
+}
+
+_prep_env() {
+  _add_env -e LOG_LEVEL=warn
+  return 0
+}
+
+_prep_network() {
+  # This container ALWAYS uses a VPN
+  _add_network --network="container:wireguard"
+
+  return 0
+}
+
+_prep_caps() {
+  # Needed for s6
+  _add_caps --cap-add CHOWN
+  _add_caps --cap-add SETGID
+  _add_caps --cap-add SETUID
+  _add_caps --cap-add KILL
+  return 0
+}
+
+_check_user() {
+  _require_nonroot || return 1
+  return 0
+}
+
+_prep_ports() {
+  _add_ports -p "127.0.0.1:4242:4242/tcp"
+  return 0
+}
+
+_finalize() {
+  _add_rc --read-only
+
+  return 0
+}
+
+main "$@" || exit 1
+exit 0
