@@ -43,6 +43,9 @@ _prepare_mesa_env() {
   # weird stutter in CS2
   __game_environment="${__game_environment} INTEL_DEBUG=no-jay"
 
+  # Keep more compiled shaders, to avoid recompiling
+  __game_environment="${__game_environment} MESA_SHADER_CACHE_MAX_SIZE=${MESA_SHADER_CACHE_MAX_SIZE:-12G}"
+
   return 0
 }
 
