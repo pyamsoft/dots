@@ -10,7 +10,6 @@ devices=input;
 org.freedesktop.ScreenSaver=talk
 
 [Environment]
-anv_disable_jay=true
 SDL_VIDEODRIVER=
 SDL_AUDIODRIVER=
 SDL_AUDIO_DRIVER=
