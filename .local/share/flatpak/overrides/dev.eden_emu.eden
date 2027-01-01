@@ -7,4 +7,9 @@ sockets=pulseaudio;!wayland;x11;
 shared=ipc;network;
 
 [Environment]
+anv_disable_jay=true
+SDL_VIDEODRIVER=
+SDL_AUDIODRIVER=
+SDL_AUDIO_DRIVER=
 PULSE_LATENCY_MSEC=30
+SDL_VIDEO_DRIVER=

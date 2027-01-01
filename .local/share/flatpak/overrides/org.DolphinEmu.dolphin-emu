@@ -2,7 +2,7 @@
 filesystems=!xdg-run/app/com.discordapp.Discord;
 features=bluetooth;
 devices=all;input;
-unset-environment=SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;SDL_VIDEO_DRIVER;QT_STYLE_OVERRIDE;
+unset-environment=SDL_VIDEO_DRIVER;SDL_VIDEODRIVER;SDL_AUDIODRIVER;SDL_AUDIO_DRIVER;QT_STYLE_OVERRIDE;
 shared=ipc;network;
 sockets=pulseaudio;x11;
 
@@ -10,5 +10,10 @@ sockets=pulseaudio;x11;
 org.freedesktop.ScreenSaver=talk
 
 [Environment]
+SDL_VIDEO_DRIVER=
+SDL_VIDEODRIVER=
+SDL_AUDIODRIVER=
+SDL_AUDIO_DRIVER=
 PULSE_LATENCY_MSEC=30
 QT_STYLE_OVERRIDE=
+anv_disable_jay=true
