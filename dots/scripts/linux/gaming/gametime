@@ -193,7 +193,7 @@ _prepare_gamescope() {
   __gamescope_options="${__gamescope_options} --nested-width ${nested_width}"
 
   # VRR
-  # __gamescope_options="${__gamescope_options} --adaptive-sync"
+  __gamescope_options="${__gamescope_options} --adaptive-sync"
 
   # Scale the window to fill
   #

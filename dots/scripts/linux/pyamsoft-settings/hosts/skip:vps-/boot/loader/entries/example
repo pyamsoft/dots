@@ -37,17 +37,6 @@ options rcutree.enable_rcu_lazy=1
 # like "cfs-zen-tweaks"
 options lockdown=confidentiality
 
-# white flickering with IO_PAGE_FAULT error in console
-# >= 64GB of RAM and a recently changed default from 0 => -1 seem to cause issues
-#
-# https://www.kernel.org/doc/html/latest/gpu/amdgpu/module-parameters.html
-# https://community.frame.work/t/tracking-graphical-corruption-in-fedora-39-amd-3-03-bios/39073/52
-# https://www.reddit.com/r/framework/comments/17sr0ba/white_screen_after_sleep_wakeup_nixos/
-options amdgpu.sg_display=0
-
-# GPU overclocking and voltage control
-options amdgpu.ppfeaturemask=0xffffffff
-
 # IOMMU options
 #
 # - Turns DMA remapping on
@@ -81,3 +70,14 @@ options debugfs=off
 # zstd can compress at ~2.5:1 ish, so 40% of 64G of ram
 # is about 26G, which taken at a 2.5:1 rate compresses the full 64GB of ram
 options zswap.max_pool_percent=40
+
+# white flickering with IO_PAGE_FAULT error in console
+# >= 64GB of RAM and a recently changed default from 0 => -1 seem to cause issues
+#
+# https://www.kernel.org/doc/html/latest/gpu/amdgpu/module-parameters.html
+# https://community.frame.work/t/tracking-graphical-corruption-in-fedora-39-amd-3-03-bios/39073/52
+# https://www.reddit.com/r/framework/comments/17sr0ba/white_screen_after_sleep_wakeup_nixos/
+options amdgpu.sg_display=0
+
+# GPU overclocking and voltage control
+options amdgpu.ppfeaturemask=0xffffffff
